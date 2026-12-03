@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free sample: Day 0 of a spoken storytelling course</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f;background:#f6f5f2}
+nav{position:fixed;left:0;top:0;bottom:0;width:220px;background:#16213a;color:#fff;padding:18px 14px;overflow:auto}
+nav a{display:block;color:#cfd8ef;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:14px}nav a:hover{background:#25345a;color:#fff}
+nav .sub{padding-left:20px;font-size:13px}nav h2{font-size:15px;margin:0 0 10px;color:#fff}
+main{margin-left:220px;padding:24px 34px;max-width:1240px}
+h1{font-size:28px;margin:34px 0 12px;border-bottom:3px solid #16213a;padding-bottom:6px}h2{font-size:21px;margin:26px 0 10px}h3{margin:0 0 8px;font-size:17px}
+.card{background:#fff;border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card.warn{border-left:5px solid #b8452a}.card.gate{border-left:5px solid #1b7f5a;background:#f1faf5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}nav{display:none}main{margin-left:0}}
+.t{border-collapse:collapse;width:100%;font-size:13.5px}.t td,.t th{border-bottom:1px solid #eee;padding:6px 7px;text-align:left;vertical-align:top}.t th{background:#f2f2f6}
+.small{font-size:12.5px;color:#555}.meta{color:#444}.r{text-align:right}.scroll{overflow:auto}
+.big li{margin:8px 0;font-size:15.5px}
+.tier,.str{display:inline-block;color:#fff;border-radius:4px;padding:0 6px;font-size:11.5px;font-weight:700}
+.cite{font-size:11px;color:#2a62b8;text-decoration:none;white-space:nowrap}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.flow div{background:#16213a;color:#fff;padding:8px 12px;border-radius:8px;text-align:center}.flow span{color:#1b7f5a;font-weight:700}
+.mx{border-collapse:collapse;font-size:12.5px}.mx td{border:1px solid #e3e3e3;width:34px;height:26px}.mx td.on{background:#2a62b8}.mx td.pl{width:auto;padding:3px 8px;white-space:nowrap}.mx td.n{text-align:center;font-weight:700;background:#f2f2f6}
+.mx th.rot{height:110px;white-space:nowrap;vertical-align:bottom}.mx th.rot div{transform:translate(6px,0) rotate(-55deg);width:30px;font-weight:500}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}.pc{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);position:relative}.pc p{margin:6px 0}.pid{position:absolute;right:10px;top:8px;color:#bbb;font-weight:700}
+.chip{display:inline-block;background:#fbeee9;color:#8a3a20;border-radius:14px;padding:3px 10px;margin:3px;font-size:13px}
+.dis{background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}.dis h4{margin:0 0 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two div{background:#f6f6fa;border-radius:8px;padding:6px 10px}.two p{margin:2px 0}.res{margin:8px 0 0;color:#1b5a3f}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.stat{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.stat .num{font-size:28px;font-weight:800;color:#16213a}.stat p{margin:4px 0;font-size:13.5px}
+.chart{width:100%;height:auto;display:block}.loop{max-width:520px;margin:auto}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lv p{margin:2px 0;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input,select,button{font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid #ccc;border-radius:6px}button{background:#16213a;color:#fff;border:0;cursor:pointer}button:hover{background:#2a62b8}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.unit{border:1px solid #e6e6ee;border-radius:10px;padding:10px 14px;margin:8px 0}.unit.done{background:#f1faf5;border-color:#9fd3b8}.unit h4{margin:0 0 4px}.unit dl{display:grid;grid-template-columns:110px 1fr;gap:3px 10px;margin:6px 0}.unit dt{font-weight:700;color:#555;font-size:13px}.unit dd{margin:0;font-size:13.5px}
+.wkt{font-weight:700}.scorer{display:grid;grid-template-columns:1fr 360px;gap:14px}.scorer label{display:flex;justify-content:space-between;font-size:13px;margin:3px 0}.radar{width:100%;max-width:360px}
+@media print{nav{display:none}main{margin:0}}
+
+:root{--ink:#14213d;--acc:#d9622b;--acc2:#2a62b8;--bg:#f7f5f0;--ok:#1b7f5a}
+body{background:var(--bg);font-size:15.5px}
+nav{background:var(--ink)} nav h2{letter-spacing:.3px}
+nav a.top{font-weight:600;color:#fff}
+main{max-width:1180px}
+h1{border-bottom:3px solid var(--acc);font-weight:800;letter-spacing:-.3px}
+.hero{background:linear-gradient(135deg,#14213d 0%,#24365f 60%,#3a2f55 100%);color:#fff;border-radius:18px;padding:34px 34px 26px;margin-top:10px}
+.hero .title{border:0;font-size:34px;line-height:1.2;margin:10px 0 12px;color:#fff;max-width:900px}
+.hero .lead{font-size:17px;color:#dfe5f3;max-width:860px}
+.eyebrow{text-transform:uppercase;font-size:11.5px;letter-spacing:1.2px;color:#f4b48f;font-weight:700}
+.card .eyebrow{color:var(--acc)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.btn{background:var(--acc);color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:700}.btn.ghost{background:transparent;border:1.5px solid #fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.kpis div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}.kpis b{font-size:26px;display:block}.kpis span{font-size:12.5px;color:#cfd8ef}
+.card.accent{border-top:4px solid var(--acc)} .card.honest{border-left:5px solid #b8862a}
+summary{cursor:pointer} details>summary{list-style:none} details>summary::before{content:'▸ ';color:var(--acc)} details[open]>summary::before{content:'▾ '}
+ul.ok li::marker{content:'✓  ';color:var(--ok)} ul.no li::marker{content:'✗  ';color:#b8452a}
+.steps li{margin:8px 0}
+textarea{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid #ccc;border-radius:8px}
+.mk td{vertical-align:top}.mk textarea{min-width:180px}
+pre.prompt{white-space:pre-wrap;background:#10182b;color:#e8edf8;padding:14px;border-radius:10px;font-size:13px;line-height:1.5;max-height:420px;overflow:auto}
+.sprint{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sp{background:#f3f1ec;border-radius:10px;padding:10px 12px}.spd{color:var(--acc);font-weight:800;font-size:13px}.sp p{font-size:13.5px;margin:4px 0}
+.bar{height:8px;background:#e6e2d9;border-radius:6px;overflow:hidden;margin:6px 0 12px}.bar div{height:100%;background:linear-gradient(90deg,var(--acc),#f0a35e);width:0}
+.unit{background:#fff;border:1px solid #e6e2d9;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.unit h4{font-size:17px}.unit .we{background:#fff8ef;border-left:4px solid var(--acc);border-radius:8px;padding:8px 12px;margin:6px 0}
+.we p{margin:4px 0;font-size:14px}
+.sticky{position:sticky;top:0;background:var(--bg);z-index:5;padding:6px 0}
+.story .before{background:#f7f3f1;border-radius:10px;padding:10px 14px}.story .after{background:#f2f7f4;border-radius:10px;padding:10px 14px}
+.script p{margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6}
+.demo p{font-family:Georgia,serif;font-size:16px;line-height:1.9}
+.p1,.p2{color:var(--acc);font-size:12px;margin:0 3px}.st{color:#14213d;text-decoration:underline;text-decoration-color:var(--acc)}.slow{background:#e7eefb;border-radius:4px}.fast{background:#fdeee3;border-radius:4px}.look{font-size:12px}
+.tag{display:inline-block;background:#eef1f8;color:#2a3e6b;border-radius:10px;padding:1px 8px;font-size:12px}
+.flow div{background:var(--ink)} .flow small{color:#cfd8ef}
+.mxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}.mxgrid div{background:#f3f1ec;border-radius:10px;padding:8px 10px}.mxgrid b{font-size:22px;display:block;color:var(--ink)}.mxgrid span{font-size:12px;color:#555}
+.ghostb{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.filebtn{background:#fff;border:1px solid var(--ink);border-radius:6px;padding:5px 8px;font-size:13.5px;cursor:pointer}.filebtn input{display:none}
+h2.ev{font-size:24px;border-bottom:2px solid #ccc;padding-bottom:4px}
+.center{align-items:center}
+.diag td{font-size:13.5px}
+.grid2>*,.form>*,.pgrid>*{min-width:0}.form input,.form select,.form textarea{max-width:100%;box-sizing:border-box;min-width:0}
+@media(max-width:1100px){
+ nav{display:flex;position:sticky;top:0;bottom:auto;width:auto;height:auto;overflow-x:auto;white-space:nowrap;padding:8px;z-index:20;gap:2px}
+ nav h2{display:none} nav a{display:inline-block;padding:6px 10px} nav .sub{display:none}
+ main{margin-left:0;padding:14px}
+ .kpis{grid-template-columns:repeat(2,1fr)} .sprint{grid-template-columns:1fr 1fr}
+ .scorer{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ body{font-size:15px} .hero{padding:22px 18px;border-radius:12px} .hero .title{font-size:25px}
+ .sprint{grid-template-columns:1fr} .two{grid-template-columns:1fr} .form{grid-template-columns:1fr}
+ .unit dl{grid-template-columns:1fr} .unit dt{margin-top:6px}
+ h1{font-size:23px} .card{padding:12px}
+ .t{font-size:13px}
+}
+@media print{.hero{background:#14213d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact} details{display:block} details>*{display:block}}
+
+.todayout .big{font-size:22px;font-weight:700;margin:6px 0}.warnline{background:#fff1e6;border-left:4px solid #c2410c;padding:6px 10px;border-radius:6px}.okline{color:#0f766e;font-weight:600}
+.ghostb{background:#fff;color:#14213d;border:1px solid #14213d}.coachf{grid-template-columns:repeat(3,minmax(0,1fr))}#coach textarea{width:100%;box-sizing:border-box;margin:6px 0}
+@media(max-width:760px){.coachf{grid-template-columns:1fr}}
+
+#repertoire input{width:100%;box-sizing:border-box}
+@media(max-width:760px){#repertoire table,#repertoire tbody,#repertoire tr,#repertoire td{display:block;width:auto}#repertoire tr:first-child{display:none}#repertoire tr{border-bottom:1px solid #e6e6ee;padding:6px 0}#repertoire td{border:0;padding:2px 0}}
+</style></head><body><nav><h2>Free sample: Day 0</h2><a class="top" href="#home">What this is</a><a class="top" href="#day0">Day 0 (37 min)</a><a class="top" href="#lib-bakery">Model story</a><a class="top" href="#metrics">Story Metrics</a><a class="top" href="#full">The full course</a></nav><main><section id="home" class="hero"><div class="eyebrow">Free sample · no sign-up · works offline</div><h1 class="title">Hear the difference in your own story in about 37 minutes.</h1>
+<p class="lead">This is Day 0 of a 30-day spoken storytelling program: record a story cold, rebuild it with four questions, tell it again and compare. Your recordings and notes never leave your device.</p>
+<div class="cta"><a class="btn" href="#day0">Start Day 0 →</a><a class="btn ghost" href="#full">What the full course adds</a></div></section>
+
+<section id="day0"><h1>Start here: Day 0</h1>
+<div class="grid2"><div class="card accent"><h3>Your first win, in about 37 minutes</h3><ol class="steps"><li><b>Set up (5 min).</b> Phone voice recorder on your home screen. Open the Tools tab here: the practice log, story bank and review queue save in this browser. Use Backup to save a file weekly.</li><li><b>Baseline clips (7 min).</b> Cold, no prep: tell one person (or your phone, if nobody&#x27;s around today) &#x27;a time something went wrong that you can laugh about now&#x27; in about 2 minutes. Save it as BASELINE-A. Then record a second cold take on &#x27;a time you wanted something simple and hit an obstacle you didn&#x27;t expect&#x27; and save it as BASELINE-B. Don&#x27;t listen to either yet, and never practise the B story: it&#x27;s your transfer test at Day 30.</li><li><b>Story Makeover (12 min).</b> Answer four questions on paper about that same story: (1) How were you different at the end than at the start? (I was ___, now I ___). (2) What did you want or fear in the moment? Write it as one sentence you&#x27;ll say out loud. (3) What&#x27;s your first line if you start in the middle of the action, at the opposite of the ending state? (4) What&#x27;s the last line: the moment you changed, and then stop. Use the Story Makeover card on this page.</li><li><b>Retell (3 min).</b> Tell it again with only those four answers as notes. Record it as MAKEOVER-A.</li><li><b>Compare (5 min).</b> Transcribe both clips with any speech-to-text and paste each transcript into the Story Metrics tool (Feedback Studio): compare the first 30 words, &#x27;and then&#x27; count and the last sentence. Then listen to both. Listen especially to the first ten seconds of each.</li><li><b>Recruit (5 min).</b> Message 2 people who will be your &#x27;raters&#x27; at Day 30 and 2 who&#x27;ll hear stories this week. Script below. Recruit now, while motivation is high, so feedback is ready when you need it.</li></ol></div>
+<div class="card"><h3>Story Makeover card</h3><p class="small">Fill it in for your baseline story. It's saved in this browser.</p><table class="t mk"><tr><td><b>Change</b></td><td>I was ___ → now I ___ (two different words)</td><td><textarea rows='2' data-mk='0' placeholder='write here'></textarea></td></tr><tr><td><b>Want / fear</b></td><td>One sentence you&#x27;ll say out loud: &#x27;All I wanted was…&#x27; / &#x27;I was terrified that…&#x27;</td><td><textarea rows='2' data-mk='1' placeholder='write here'></textarea></td></tr><tr><td><b>First line</b></td><td>Start in motion, at the opposite of the end. No &#x27;So, this one time…&#x27;</td><td><textarea rows='2' data-mk='2' placeholder='write here'></textarea></td></tr><tr><td><b>Last line</b></td><td>The moment of change, then stop. No moral, no &#x27;anyway&#x27;.</td><td><textarea rows='2' data-mk='3' placeholder='write here'></textarea></td></tr></table>
+<h4>Worked example</h4><p class="small">The 'before' and 'after' of <a href="#lib-bakery">The Pastry I Didn't Want</a> are exactly this makeover: change = hiding → being seen; fear = "never let anyone see you not know something"; first line = "For twenty-three mornings in a row I ate a pastry I didn't like."; last line = "Like she practised it."</p>
+<h4>Message to recruit listeners and raters</h4><pre class="prompt" id="recruit">Hi [name], I&#x27;m doing a 30-day storytelling practice. Could I tell you a 2-minute story once a week (coffee or a call), and you just tell me where you leaned in and where you drifted? And at the end of the month, could you listen to two short recordings and score them on a 1-5 sheet without knowing which is newer? It takes about 15 minutes. No pressure if not.</pre><button onclick="copyEl('recruit')">Copy</button> <span class="small">You send it yourself, to people you choose.</span></div></div>
+<div class="card"><h3>The 30-day sprint</h3><div class="sprint"><div class='sp'><div class='spd'>Days 0-7</div><b>Story = change</b><p>Baseline + makeover; units 1.1-1.5; nightly Homework for Life; 3 live tellings of small stories (≤2 min).</p></div><div class='sp'><div class='spd'>Days 8-14</div><b>Stakes &amp; causality</b><p>Units 2.1-2.5; pick your Day-30 story candidate; tell it twice to different people with one change each time.</p></div><div class='sp'><div class='spd'>Days 15-21</div><b>Economy &amp; scene</b><p>Units 3.1-3.5; compression ladder on your candidate (5 min, 2 min, 60 s); one recorded telling to a listener; AI structural review.</p></div><div class='sp'><div class='spd'>Days 22-30</div><b>Openings, endings, showcase</b><p>Units 4.1-4.4; beats card; Day 30 (unit 4.5): tell the 5-min version to a group of 3+, record it, run the blind before/after rating.</p></div></div>
+<div class="row"><span class="small" id="sprintProg"></span></div><div class="bar"><div id="sprintBar"></div></div></div>
+</section><section id="library"><h1>One model story, before and after</h1><div class="card story" id="lib-bakery"><div class="eyebrow">Original model story · Joon, 26, a graduate student who moved to Madrid (fictional)</div><h3>The Pastry I Didn&#x27;t Want</h3><p class="small">Conversation, about 2 minutes. Warm and funny. Shows the &#x27;small story&#x27; principle, stakes in a tiny event, the hourglass and a callback.</p>
+<div class="grid2"><div class="before"><h4>Before: how most people tell it</h4><p>When I moved to Madrid I didn&#x27;t speak much Spanish. There was a bakery near my flat and I went there pretty much every morning. I usually got the same pastry, a sort of sugar bun. The woman who ran it was really nice. After a while she figured out that I actually wanted a different pastry, which was funny. Anyway, now I always tell people to just ask when you don&#x27;t know something. Spanish bakeries are amazing, by the way, you should go.</p><ul class="no"><li>No change shown: the lesson is announced at the end (&#x27;now I always tell people…&#x27;), not lived.</li><li>No stakes: we never learn why it mattered to him to look competent.</li><li>The best moment (&#x27;she figured out&#x27;) is summarised in five words instead of being a scene.</li><li>The ending trails off into a tangent (&#x27;Spanish bakeries are amazing&#x27;).</li></ul></div>
+<div class="after"><h4>After: the told version</h4><div class="script"><p>For twenty-three mornings in a row I ate a pastry I didn&#x27;t like.</p><p>My first week in Madrid, my Spanish was about forty words, and most of them were from a textbook dialogue about a train station. There was a tiny bakery under my flat. One glass counter, one woman behind it, maybe sixty, reading glasses on a chain. On day one I pointed at the pastry I wanted, a dark, flaky thing with chocolate inside, and she said something fast, and I panicked, and I said the only pastry word I knew: &quot;ensaimada.&quot; Which is a different pastry. A spiral of dough under a snowstorm of sugar.</p><p>She handed it to me. I said &quot;gracias&quot; like it was exactly my plan.</p><p>And here&#x27;s the thing: I had a rule back then. I&#x27;d moved across the world to study, I was the one who was supposed to have it together, and my rule was: never let anyone see you not know something. So the next morning, I couldn&#x27;t point at the chocolate one. That would mean admitting yesterday was a mistake. So I said &quot;ensaimada.&quot; And the next day. And the next.</p><p>Twenty-three days. Powdered sugar on every jacket I owned.</p><p>On day twenty-four I walked in, and before I could open my mouth, she put the ensaimada back in the case. She took out the chocolate one, put it in the paper bag, and slid it across the counter. And then she said, in English, slowly, like she&#x27;d practised it: &quot;You look at this one. Every day.&quot;</p><p>I stood there holding the bag. She had known for three weeks. She&#x27;d watched me stare at the chocolate one every single morning and say the wrong word, and she&#x27;d let me, until she&#x27;d worked out how to say it in my language.</p><p>I&#x27;d spent twenty-three days protecting a reputation with a person who had been paying more attention to me than I&#x27;d been paying to anyone.</p><p>I learned the word the next morning. Napolitana. I still order one every time I&#x27;m back.</p><p>And she still says it with me. Slowly. Like she practised it.</p></div></div></div>
+<details><summary>Beat map: what each part does</summary><div class="scroll"><table class="t"><tr><th>~time</th><th>beat</th><th>principle</th></tr><tr><td>0:00</td><td>Hook: a strange, specific fact (23 mornings, a pastry I didn&#x27;t like). Opens a question.</td><td><span class='tag'>Opening</span></td></tr><tr><td>0:05</td><td>Scene: place, the woman, one concrete detail (reading glasses on a chain).</td><td><span class='tag'>Scene</span></td></tr><tr><td>0:25</td><td>Inciting mistake: says the wrong word under pressure.</td><td><span class='tag'>Causality: BUT</span></td></tr><tr><td>0:40</td><td>Backpack + stakes: his rule, &#x27;never let anyone see you not know something&#x27;. Now we know what he could lose: face.</td><td><span class='tag'>Stakes</span></td></tr><tr><td>0:55</td><td>Escalation through repetition (the next day. And the next). Comic tag: sugar on every jacket.</td><td><span class='tag'>Escalation</span></td></tr><tr><td>1:10</td><td>Hourglass: slows down at day 24, beat by beat (puts it back… takes out… slides it…).</td><td><span class='tag'>Hourglass</span></td></tr><tr><td>1:25</td><td>Turn: her line in English. The listener&#x27;s prediction is broken.</td><td><span class='tag'>Expectation gap</span></td></tr><tr><td>1:35</td><td>5-second moment (the realization): she&#x27;d been paying attention all along; his pride was a performance for no one.</td><td><span class='tag'>Change</span></td></tr><tr><td>1:50</td><td>Ending: the word he learned plus a callback (&#x27;like she practised it&#x27;). No moral lecture.</td><td><span class='tag'>Ending / callback</span></td></tr></table></div><p class="small">The &#x27;after&#x27; version is about 350 words. To get its running time, divide by your own words per minute (the Feedback Studio measures it). The lesson (&#x27;just ask&#x27;) is never stated. The listener reaches it themselves at the 5-second moment, which is why it lands. The opening is the opposite of the ending: hiding versus being seen.</p></details>
+<details><summary>Demo telling script with delivery marks</summary><p class='small legend'>Legend: <span class='p1'>⏸</span> pause ~1 s · <span class='p2'>⏸⏸</span> pause 2 s+ · <b class='st'>stress</b> · <span class='slow'>slow down</span> · <span class='fast'>speed up</span> · <span class='look'>👁</span> eye contact / beat</p><div class='demo'><p>For <b class='st'>twenty-three</b> mornings in a row <span class='p1'>⏸</span> I ate a pastry I didn&#x27;t like. <span class='look'>👁</span></p><p>My first week in Madrid, my Spanish was about forty words, <span class='fast'> and most of them were from a textbook dialogue about a train station. </span> <span class='p1'>⏸</span> There was a tiny bakery under my flat. One glass counter. One woman. Maybe sixty, reading glasses on a chain.</p><p>On day one I <b class='st'>pointed</b> at the pastry I wanted, the dark flaky chocolate one, and she said something <b class='st'>fast</b>, and I panicked, <span class='p1'>⏸</span> and I said the only pastry word I knew: <span class='p1'>⏸</span> &quot;ensaimada.&quot; <span class='look'>👁</span> Which is a <b class='st'>different</b> pastry.</p><p>She handed it to me. <span class='p1'>⏸</span> I said &quot;gracias&quot; like it was exactly my plan.</p><p><span class='slow'> And here&#x27;s the thing. I had a rule back then. </span> Never let anyone see you not know something. <span class='p1'>⏸</span> So the next morning … I said &quot;ensaimada.&quot; <span class='p1'>⏸</span> And the next day. <span class='p1'>⏸</span> And the next.</p><p>Twenty-three days. <span class='p1'>⏸</span> Powdered sugar on <b class='st'>every</b> jacket I owned.</p><p><span class='slow'> On day twenty-four I walked in, <span class='p1'>⏸</span> and before I could open my mouth, <span class='p1'>⏸</span> she put the ensaimada back in the case. <span class='p1'>⏸</span> She took out the chocolate one. <span class='p1'>⏸</span> Put it in the bag. <span class='p1'>⏸</span> Slid it across the counter. </span> <span class='p2'>⏸⏸</span> And she said, in English, <b class='st'>slowly</b>: <span class='p1'>⏸</span> &quot;You look at this one. <span class='p1'>⏸</span> Every day.&quot; <span class='p2'>⏸⏸</span></p><p>She had known. <span class='p1'>⏸</span> For three weeks.</p><p><span class='slow'> I&#x27;d spent twenty-three days protecting a reputation <span class='p1'>⏸</span> with a person who had been paying more attention to me <span class='p1'>⏸</span> than I&#x27;d been paying to anyone. </span> <span class='p2'>⏸⏸</span></p><p>I learned the word the next morning. Napolitana. <span class='p1'>⏸</span> And she still says it with me. <span class='p1'>⏸</span> Slowly. <span class='p1'>⏸</span> Like she practised it.</p></div><p class='small'>Drill: read it aloud following the marks twice, then tell it from the beats only. Record both and compare.</p></details></div></section>
+<section id="studio"><h1>Measure it</h1><div class="card" id="metrics"><h3>Story Metrics (works offline, nothing leaves this page)</h3>
+<p class="small">Paste a transcript. Plain text works. A Whisper .srt or .vtt file adds pause and pace-by-section analysis. Duration is read from timestamps, or type it in.</p>
+<textarea id="mxText" rows="8" placeholder="Paste transcript or .srt/.vtt here"></textarea>
+<div class="row"><label>Duration (mm:ss) <input id="mxDur" placeholder="2:30" size="6"></label><label>Filler list <select id="mxLang"><option value="en">English</option><option value="ko">Korean</option><option value="es">Spanish</option></select></label><button onclick="analyze()">Analyse</button><button class="ghostb" onclick="mxToLog()">Send wpm and fillers to log form</button></div>
+<div id="mxOut"></div>
+<p class="small">There are no universal 'correct' values. Track your own numbers over time, and let listeners decide which version is better. Words like 'like' and 'so' are counted separately as possible fillers because they're often used legitimately. 'And then' is sometimes fine too: treat the count as a prompt to check, not a score.</p></div>
+<details class="card pr" open><summary><b>1 · Structural review (rubric, strict)</b></summary><pre class="prompt" id="pr0">You are a strict storytelling judge for true personal stories told aloud (time limit: [N] minutes; judged on stakes, change, structure and delivery). Below is a transcript of a speaker&#x27;s spoken story, with fillers kept. Duration: [mm:ss].
+
+Score it 1-5 on each dimension, using these anchors (1 / 3 / 5):
+1. Change: no change, an itinerary / change implied but buried / clear change that lands at the end
+2. Stakes: none / stated late or vague / explicit early and raised over time
+3. Causality: &#x27;and then&#x27; chain / mixed / every beat turns or escalates
+4. Opening: backstory or throat-clearing / decent but slow / immediate pull in the first 30 seconds
+5. Scene: generic summary / some vivid moments / the listener can see key scenes
+6. Economy: tangents, over time / some fat / tight, every detail pays
+7. Ending: trails off or lectures / OK but lingers / clean, resonant last line
+
+Rules:
+- For every score, quote the exact line(s) that justify it.
+- Do not praise anything before you&#x27;ve given all scores.
+- Do not rewrite the story. For the 2 lowest dimensions, point to the exact location of the problem and give 2-3 options for fixing it, as questions the speaker must answer (e.g. &quot;What did you fear at this moment?&quot;).
+- Never give a 4 or 5 unless you quote the line that proves it; without such a line, cap the score at 3.
+- Don&#x27;t score delivery (voice, presence); you can&#x27;t hear or see it.
+- End with: the single most important fix, in one sentence.
+
+TRANSCRIPT:
+[paste]</pre><button onclick="copyEl('pr0')">Copy prompt</button></details></section>
+<section id="full"><h1>The full course</h1><div class="card accent"><ul><li>60 daily units (20-30 min), each with a worked example, retrieval prompt, feedback method and teach-back.</li><li>The 30-day sprint: one true story told live to 3+ people in 1, 2 and 5-minute versions, with blind before/after ratings and a transfer test.</li><li>Five more model stories (work, interview, comic dinner story, toast, stage) with before/after versions, beat maps and delivery scripts.</li><li>A Today panel and calendar file, weekly check-ins, peer pods and an AI prompt builder to keep you going.</li><li>A go-to repertoire for interviews, toasts and dinners, a guide to telling formats, and 40 story-seed prompts.</li><li>The full Feedback Studio: 9 bias-controlled AI review prompts, listener questions, blind-rater protocol, 10-dimension rubric scorer with radar and trend charts.</li><li>18 failure patterns with fixes, a practice log, story bank, spaced review queue and backup.</li><li>Branch modules for business and pitch stories, writing and video.</li></ul><p><b>[PRICE AND CHECKOUT LINK: added at launch]</b></p><p><b>[OPTIONAL EMAIL SIGN-UP for the next start date: added at launch, with a separate marketing-consent tick box]</b></p><p class="small">Sample of a course in development. Nothing here is sold yet.</p></div></section>
+<p class="small" style="margin:40px 0">Free sample, version 6 · 3 Dec 2026 (CET). The model story is original and fictional; your own stories must be true.</p>
+</main><script>
+const D = {"units": [], "weeks": {"1": ["Story = change", "L1"], "2": ["Stakes & causality", "L1"], "3": ["Economy & scene", "L1"], "4": ["Openings, endings, Day-30 showcase", "L1"], "5": ["Voice & time", "L2"], "6": ["Internalise, don't memorise", "L2"], "7": ["Surprise & humour", "L2"], "8": ["Conversation craft, gate", "L2"], "9": ["Build a 5-minute stage story", "L3"], "10": ["Truth, vulnerability, ethics", "L3"], "11": ["The room", "L3"], "12": ["Showcase & gate", "L3"]}, "rubric": ["Change", "Stakes", "Causality", "Opening", "Scene", "Economy", "Voice & timing", "Presence", "Ending", "Audience effect"], "srcnames": {}};
+const LS = (k,v)=> v===undefined ? JSON.parse(localStorage.getItem('stm_'+k)||'null') : localStorage.setItem('stm_'+k, JSON.stringify(v));
+const today_ = ()=>{const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cite = ids => ids.map(i=>`<a class="cite" href="#src-${i}" title="${esc(D.srcnames[i]||i)}">[${i}]</a>`).join(' ');
+// Units
+function renderUnits(){
+  const w = +document.getElementById('wk').value; const done = LS('done')||{};
+  const wk = D.weeks[w]; document.getElementById('wkTitle').textContent = `Week ${w}: ${wk[0]} (${wk[1]})`;
+  const n = Object.keys(done).length; document.getElementById('prog').textContent = `${n}/60 units done`;
+  document.getElementById('unitList').innerHTML = D.units.filter(u=>u.w===w).map(u=>{const id=u.w+'.'+u.d; const dn=done[id];
+   return `<div class="unit ${dn?'done':''}"><h4>${id} ${esc(u.t)} <label style="float:right;font-weight:400;font-size:13px"><input type="checkbox" ${dn?'checked':''} onchange="tick('${id}',this.checked)"> done${dn?' '+dn:''}</label></h4>
+   <dl><dt>Concept</dt><dd>${esc(u.c)} ${cite(u.s)}</dd><dt>Exercise</dt><dd>${esc(u.ex)}</dd><dt>Retrieval</dt><dd>${esc(u.q)}</dd><dt>Feedback</dt><dd>${esc(u.fb)}</dd><dt>Teach-back</dt><dd>${esc(u.tb)}</dd></dl></div>`}).join('');
+}
+function tick(id,on){const d=LS('done')||{}; if(on) d[id]=today_(); else delete d[id]; LS('done',d); renderUnits(); renderDue();}
+function addDays(s,n){const d=new Date(s+'T12:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10);}
+function renderDue(){
+  const done=LS('done')||{}; const today=today_(); const items=[];
+  for(const [id,date] of Object.entries(done)){const u=D.units.find(x=>x.w+'.'+x.d===id); for(const g of [1,3,7,21,60]){items.push({due:addDays(date,g),id,q:u.q,g});}}
+  items.sort((a,b)=>a.due.localeCompare(b.due));
+  const due=items.filter(i=>i.due<=today), next=items.filter(i=>i.due>today).slice(0,12);
+  const rv=LS('reviewed')||{};
+  const row=i=>`<tr><td>${i.due}</td><td>${i.id} (+${i.g}d)</td><td>${esc(i.q)}</td><td><input type="checkbox" ${rv[i.id+'_'+i.g]?'checked':''} onchange="rev('${i.id}_${i.g}',this.checked)"></td></tr>`;
+  document.getElementById('dueList').innerHTML = items.length? `<b>Due now (${due.filter(i=>!rv[i.id+'_'+i.g]).length} open)</b><table class="t"><tr><th>due</th><th>unit</th><th>prompt</th><th>✓</th></tr>${due.map(row).join('')}</table><b>Upcoming</b><table class="t">${next.map(row).join('')}</table>` : '<p class="small">Tick a unit as done to start your queue.</p>';
+}
+function rev(k,on){const r=LS('reviewed')||{}; if(on) r[k]=1; else delete r[k]; LS('reviewed',r); renderDue();}
+// Rubric
+function rubricInit(){document.getElementById('rubricInputs').innerHTML = D.rubric.map((r,i)=>`<label>${r} <span><input type="range" min="1" max="5" value="3" id="rb${i}" oninput="this.nextElementSibling.textContent=this.value;drawRadar()"><b>3</b></span></label>`).join(''); drawRadar(); renderRubHist();}
+function curScores(){return D.rubric.map((_,i)=>+document.getElementById('rb'+i).value);}
+function radarPath(sc,cx,cy,R){return sc.map((v,i)=>{const a=-Math.PI/2+i*2*Math.PI/sc.length; const r=R*v/5; return `${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`}).join(' ');}
+function drawRadar(){const sc=curScores(),cx=180,cy=180,R=125; let s='';
+  for(let k=1;k<=5;k++) s+=`<polygon points="${radarPath(Array(sc.length).fill(k),cx,cy,R)}" fill="none" stroke="#e3e3e3"/>`;
+  D.rubric.forEach((r,i)=>{const a=-Math.PI/2+i*2*Math.PI/sc.length; s+=`<text x="${cx+(R+22)*Math.cos(a)}" y="${cy+(R+22)*Math.sin(a)+4}" font-size="10.5" text-anchor="middle">${r}</text>`});
+  const h=LS('rubric')||[]; if(h.length){s+=`<polygon points="${radarPath(h[0].s,cx,cy,R)}" fill="#999" fill-opacity=".15" stroke="#999" stroke-dasharray="4 3"><title>first snapshot: ${esc(h[0].l)}</title></polygon>`}
+  s+=`<polygon points="${radarPath(sc,cx,cy,R)}" fill="#2a62b8" fill-opacity=".35" stroke="#2a62b8" stroke-width="2"/>`;
+  document.getElementById('radar').innerHTML=s;}
+function saveRubric(){const h=LS('rubric')||[]; h.push({d:today_(),l:document.getElementById('rubLabel').value||'snapshot',r:document.getElementById('rubRater').value,s:curScores()}); LS('rubric',h); renderRubHist(); drawRadar();}
+function renderRubHist(){const h=LS('rubric')||[]; const el=document.getElementById('rubHist');
+  el.innerHTML = h.length? `<table class="t"><tr><th>date</th><th>label</th><th>rater</th>${D.rubric.map(r=>`<th>${r.slice(0,7)}</th>`).join('')}<th>mean</th><th></th></tr>${h.map((x,i)=>`<tr><td>${x.d}</td><td>${esc(x.l)}</td><td>${x.r}</td>${x.s.map(v=>`<td>${v}</td>`).join('')}<td><b>${(x.s.reduce((a,b)=>a+b,0)/x.s.length).toFixed(1)}</b></td><td><button onclick="delRub(${i})">×</button></td></tr>`).join('')}</table><button onclick="exportCSV('rubric')">Export CSV</button>`:'<p class="small">No snapshots yet. Score your baseline first.</p>';
+  // trend: min / mean / max per snapshot (profile, not single number)
+  const t=document.getElementById('trend'); if(!h.length){t.innerHTML='';return;}
+  const W=760,H=220,L=40,B=30; const x=i=>L+(h.length===1?0.5:i/(h.length-1))*(W-L-20); const y=v=>H-B-(v-1)/4*(H-B-15);
+  let s=''; for(let v=1;v<=5;v++) s+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end">${v}</text>`;
+  const ser=(f,c,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''} points="${h.map((p,i)=>x(i)+','+y(f(p.s))).join(' ')}"/>`;
+  s+=ser(a=>Math.min(...a),'#b8452a',1)+ser(a=>a.reduce((p,q)=>p+q,0)/a.length,'#2a62b8')+ser(a=>Math.max(...a),'#1b7f5a',1);
+  h.forEach((p,i)=>s+=`<text x="${x(i)}" y="${H-8}" font-size="10" text-anchor="middle">${esc(p.l.slice(0,14))}</text>`);
+  s+=`<text x="${W-12}" y="14" font-size="11" text-anchor="end"><tspan fill="#1b7f5a">max</tspan> · <tspan fill="#2a62b8">mean</tspan> · <tspan fill="#b8452a">weakest dimension</tspan></text>`;
+  t.innerHTML=s;}
+function delRub(i){const h=LS('rubric')||[]; h.splice(i,1); LS('rubric',h); renderRubHist(); drawRadar();}
+// Log & bank
+const LOGF=[['lgDate','date'],['lgType','type'],['lgStory','story'],['lgAud','audience'],['lgDur','duration_s'],['lgPred','prediction'],['lgReact','observed'],['lgWpm','wpm'],['lgFill','fillers_per_min'],['lgRetell','retell_24h'],['lgFix','one_fix']];
+const BKF=[['bkDate','date'],['bkMoment','moment'],['bkChange','change'],['bkStakes','stakes'],['bkStatus','status']];
+function addRow(key,F){const o={}; F.forEach(([id,k])=>{o[k]=document.getElementById(id).value; if(!['lgType','bkStatus','lgDate','bkDate'].includes(id)) document.getElementById(id).value='';}); const a=LS(key)||[]; a.unshift(o); LS(key,a); renderTables();}
+function addLog(){addRow('log',LOGF)} function addBank(){addRow('bank',BKF)}
+function del(key,i){const a=LS(key)||[]; a.splice(i,1); LS(key,a); renderTables();}
+function table(key,F){const a=LS(key)||[]; return `<tr>${F.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr>`+a.map((o,i)=>`<tr>${F.map(f=>`<td>${esc(o[f[1]])}</td>`).join('')}<td><button onclick="del('${key}',${i})">×</button></td></tr>`).join('');}
+function renderTables(){document.getElementById('logTable').innerHTML=table('log',LOGF); document.getElementById('bankTable').innerHTML=table('bank',BKF);
+  const lg=LS('log')||[]; const wk=addDays(today_(),-7); const live=lg.filter(o=>o.date>=wk && !o.type.startsWith('teach')).length;
+  document.getElementById('logStats').innerHTML=`Live/recorded reps in the last 7 days: <b>${live}</b> (target ≥4) · total entries ${lg.length}`;
+  const bk=LS('bank')||[]; document.getElementById('bankStats').textContent=`${bk.length} stories · ${bk.filter(b=>b.status!=='raw').length} developed`;}
+function exportCSV(key){let rows; if(key==='rubric'){const h=LS('rubric')||[]; rows=[['date','label','rater',...D.rubric]].concat(h.map(x=>[x.d,x.l,x.r,...x.s]));}
+  else{const F=key==='log'?LOGF:BKF; const a=LS(key)||[]; rows=[F.map(f=>f[1])].concat(a.map(o=>F.map(f=>o[f[1]])));}
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const b=new Blob([csv],{type:'text/csv'}); const u=URL.createObjectURL(b); const l=document.createElement('a'); l.href=u; l.download='storytelling_'+key+'.csv'; l.click();}
+function ft(t){document.querySelectorAll('#srcTable tr[data-tier]').forEach(r=>r.style.display=(!t||r.dataset.tier.startsWith(t))?'':'none');}
+// init
+window.addEventListener('DOMContentLoaded',()=>{const G=f=>{try{f()}catch(e){}}; const s=document.getElementById('wk'); if(s){for(let w=1;w<=12;w++) s.innerHTML+=`<option value="${w}">${w}</option>`; s.onchange=renderUnits;}
+ const today=today_(); ['lgDate','bkDate'].forEach(i=>{const el=document.getElementById(i); if(el) el.value=today;});
+ if(s) G(renderUnits); G(renderDue); G(rubricInit); G(renderTables);});
+
+function renderUnits(){
+  const w=+document.getElementById('wk').value; const done=LS('done')||{};
+  const wk=D.weeks[w]; document.getElementById('wkTitle').textContent=`Week ${w}: ${wk[0]} (${wk[1]})${w<=4?' · 30-day sprint':''}`;
+  const n=Object.keys(done).length; document.getElementById('prog').textContent=`${n}/60 units done`;
+  document.getElementById('allBar').style.width=(n/60*100)+'%';
+  const weFmt=t=>t.trim().split('\n').filter(x=>x.trim()).map(l=>{const m=l.match(/^([A-Z][A-Za-z0-9 \/'()\-·]{1,38}):\s(.*)$/); return m?`<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>`:`<p>${esc(l)}</p>`}).join('');
+  document.getElementById('unitList').innerHTML=D.units.filter(u=>u.w===w).map(u=>{const id=u.w+'.'+u.d; const dn=done[id];
+   return `<div class="unit ${dn?'done':''}" id="u${id.replace('.','_')}"><h4>${id} ${esc(u.t)} <label style="float:right;font-weight:400;font-size:13px"><input type="checkbox" ${dn?'checked':''} onchange="tick('${id}',this.checked)"> done${dn?' '+dn:''}</label></h4>
+   <dl><dt>Concept</dt><dd>${esc(u.c)} ${cite(u.s)}</dd></dl>${u.w>=5?`<details class="we"><summary><b>Worked example</b> <span class="small">(folded from week 5: do the exercise first, then open to check)</span></summary>${weFmt(u.we)}</details>`:`<div class="we"><b>Worked example</b>${weFmt(u.we)}</div>`}
+   <dl><dt>Exercise</dt><dd>${esc(u.ex)}</dd><dt>Retrieval</dt><dd>${esc(u.q)}</dd><dt>Feedback</dt><dd>${esc(u.fb)}</dd><dt>Teach-back</dt><dd>${esc(u.tb)}</dd></dl></div>`}).join('');
+  sprintProg();
+}
+function stepWeek(k){const s=document.getElementById('wk'); s.value=Math.min(12,Math.max(1,+s.value+k)); renderUnits(); document.getElementById('course').scrollIntoView();}
+function goUnit(w){const s=document.getElementById('wk'); s.value=w; renderUnits();}
+function sprintProg(){const done=LS('done')||{}; const n=Object.keys(done).filter(k=>+k.split('.')[0]<=4).length; const b=document.getElementById('sprintBar'); if(b){b.style.width=(n/20*100)+'%'; document.getElementById('sprintProg').textContent=`Sprint progress: ${n}/20 units done`;}}
+function copyEl(id){const t=document.getElementById(id).innerText; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>flash(id,'Copied ✓')).catch(()=>{const r=document.createRange(); r.selectNodeContents(document.getElementById(id)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); flash(id,'Selected: press Ctrl/Cmd+C');});}
+function flash(id,msg){const el=document.getElementById(id); const n=document.createElement('span'); n.className='small'; n.style.marginLeft='8px'; n.textContent=msg; el.nextElementSibling.after(n); setTimeout(()=>n.remove(),2000);}
+// Makeover card persistence
+function mkInit(){const m=LS('makeover')||{}; document.querySelectorAll('textarea[data-mk]').forEach(t=>{t.value=m[t.dataset.mk]||''; t.oninput=()=>{const x=LS('makeover')||{}; x[t.dataset.mk]=t.value; LS('makeover',x);};});}
+// Story metrics
+const FILL={en:{clear:['um','uh','er','erm','ah','uhm','hmm'],maybe:['like','you know','i mean','basically','actually','literally','kind of','sort of','so']},
+ ko:{clear:['음','어','저기','그니까'],maybe:['그','저','뭐','약간','이제','막','좀','그러니까','진짜']},
+ es:{clear:['eh','em','este','mmm'],maybe:['o sea','bueno','pues','como','sabes','vale','entonces']}};
+function parseTime(s){const p=s.replace(',','.').split(':').map(Number); return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:+p[0];}
+function countPhrase(txt,ph){const re=new RegExp('(^|[^\\p{L}])'+ph.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^\\p{L}])','giu'); return (txt.match(re)||[]).length;}
+function analyze(){
+  const raw=document.getElementById('mxText').value; if(!raw.trim()){document.getElementById('mxOut').innerHTML='<p class="small">Paste a transcript first.</p>';return;}
+  const tsRe=/((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})/g; let segs=[],m;
+  const lines=raw.split(/\r?\n/); let cur=null;
+  for(const l of lines){const t=l.match(/((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})/); if(t){cur={a:parseTime(t[1]),b:parseTime(t[2]),txt:''}; segs.push(cur);} else if(cur && l.trim() && !/^\d+$/.test(l.trim()) && !/^WEBVTT/.test(l)) cur.txt+=' '+l.trim();}
+  let text = segs.length? segs.map(s=>s.txt).join(' ') : raw;
+  text=text.replace(/\s+/g,' ').trim();
+  const words=text.split(' ').filter(w=>/[\p{L}\p{N}]/u.test(w)); const N=words.length;
+  let dur=document.getElementById('mxDur').value.trim(); let secs=dur?parseTime(dur):(segs.length?segs[segs.length-1].b-segs[0].a:0);
+  const lang=document.getElementById('mxLang').value; const F=FILL[lang];
+  const low=text.toLowerCase();
+  const clear=F.clear.reduce((a,p)=>a+countPhrase(low,p),0), maybe=F.maybe.reduce((a,p)=>a+countPhrase(low,p),0);
+  const andthen=countPhrase(low,'and then')+(lang==='ko'?countPhrase(low,'그리고 나서'):0)+(lang==='es'?countPhrase(low,'y luego')+countPhrase(low,'y entonces'):0);
+  const causal=['but','so','therefore','because','until','except','which meant'].reduce((a,p)=>a+(lang==='en'?countPhrase(low,p):0),0);
+  const sents=text.split(/(?<=[.!?。])\s+/).filter(s=>s.trim()); const avg=sents.length?N/sents.length:0;
+  const inner=['i thought','i felt','i realised','i realized','i remember','i wanted','i was afraid','i was terrified'].reduce((a,p)=>a+countPhrase(low,p),0);
+  const dlg=(text.match(/["“”«»]/g)||[]).length/2 + countPhrase(low,'said')+countPhrase(low,'says');
+  const mins=secs/60; const per=x=>mins?(x/mins).toFixed(1):'—';
+  let pace='';
+  if(segs.length>2){const gaps=[]; for(let i=1;i<segs.length;i++) gaps.push(segs[i].a-segs[i-1].b);
+    const g1=gaps.filter(g=>g>=1).length, g2=gaps.filter(g=>g>=2).length, gmax=Math.max(0,...gaps);
+    const T0=segs[0].a, T=segs[segs.length-1].b-T0; const third=[0,0,0], tw=[0,0,0];
+    segs.forEach(s=>{const k=Math.min(2,Math.floor((s.a-T0)/(T/3))); third[k]+=s.txt.split(/\s+/).filter(Boolean).length; tw[k]+=s.b-s.a;});
+    const wpmS=third.map((w,i)=>tw[i]?Math.round(w/(tw[i]/60)):0);
+    pace=`<div><b>${g1}</b><span>pauses ≥1 s between segments (${g2} ≥2 s; longest ${gmax.toFixed(1)} s)</span></div><div><b>${wpmS.join(' / ')}</b><span>speaking-time wpm in the first / middle / last third (watch for rushing at the peak)</span></div>`;}
+  const first30=words.slice(0,30).join(' '); const last=sents.length?sents[sents.length-1]:'';
+  document.getElementById('mxOut').innerHTML=`<div class="mxgrid">
+   <div><b>${N}</b><span>words</span></div><div><b>${secs?Math.floor(secs/60)+':'+String(Math.round(secs%60)).padStart(2,'0'):'—'}</b><span>duration</span></div>
+   <div><b id="mxWpm">${mins?Math.round(N/mins):'—'}</b><span>words per minute (overall)</span></div>
+   <div><b id="mxFpm">${per(clear)}</b><span>clear fillers per min (${clear} total)</span></div><div><b>${per(maybe)}</b><span>possible fillers per min (${maybe}; check by ear)</span></div>
+   <div><b>${andthen}</b><span>'and then' links</span></div>${lang==='en'?`<div><b>${causal}</b><span>but / so / because / until links</span></div>`:''}
+   <div><b>${avg.toFixed(1)}</b><span>words per sentence (if punctuated)</span></div><div><b>${inner}</b><span>inner-voice lines (I thought / felt / wanted…)</span></div><div><b>${Math.round(dlg)}</b><span>dialogue markers (quotes, 'said')</span></div>${pace}</div>
+   <p><b>First 30 words (the hook check):</b> ${esc(first30)}…</p><p><b>Last sentence (the ending check):</b> ${esc(last)}</p>
+   <p class="small">Next: run AI prompt 1 on this transcript, then ask a listener the five questions. Log ONE fix.</p>`;
+}
+function mxToLog(){const w=document.getElementById('mxWpm'), f=document.getElementById('mxFpm'); if(!w){alert('Run Analyse first');return;} document.getElementById('lgWpm').value=parseFloat(w.textContent)||''; document.getElementById('lgFill').value=parseFloat(f.textContent)||''; location.hash='#log';}
+// Backup/restore
+function backup(){const o={}; for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k.startsWith('stm_')) o[k]=localStorage.getItem(k);} const b=new Blob([JSON.stringify({v:2,date:today_(),data:o})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='storytelling-backup-'+today_()+'.json'; a.click();}
+function restore(inp){const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{try{const j=JSON.parse(r.result); if(!j.data) throw 0; if(!confirm('Replace the data in this browser with the backup from '+(j.date||'?')+'?')) return; Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('stm_')) localStorage.setItem(k,v)}); document.getElementById('bkMsg').textContent='Restored ✓'; renderUnits(); renderDue(); renderRubHist(); drawRadar(); renderTables(); mkInit();}catch(e){document.getElementById('bkMsg').textContent='Not a valid backup file.';}}; r.readAsText(f);}
+window.addEventListener('DOMContentLoaded',()=>{mkInit(); sprintProg();});
+</script></body></html>
