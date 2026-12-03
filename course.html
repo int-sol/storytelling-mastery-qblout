@@ -56,6 +56,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 .wrap{overflow-wrap:anywhere}
 .pill-ok{color:var(--ok);font-weight:700}.pill-bad{color:var(--bad);font-weight:700}
 a{color:var(--acc)}
+.chip.on{background:#ffe6d5;border-color:var(--acc)}
+.pill-warn{color:#b45309;font-weight:700}
+input[type=date]{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .prog{height:6px;background:#eee;border-radius:9px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--acc)}
 </style>
 </head>
@@ -72,18 +75,20 @@ a{color:var(--acc)}
 <!-- ================= START ================= -->
 <section class="page" id="start">
 <h1>Tell it better, today.</h1>
-<p>You'll spend this course talking: into your phone, then to real people. Reading is kept to the minimum.</p>
+<p>You'll spend this course talking: into your phone, then to real people. Reading is kept to the minimum. Any language counts: practise in the one you'll tell it in.</p>
 <div class="card hero" id="nextCard" style="display:none"></div>
 <p class="small mute" id="a2hs">iPhone: tap Share → <b>Add to Home Screen</b> and open it from there. In a Safari tab, your saved recordings can be wiped after 7 days of Safari use without opening this page; Home Screen apps keep them (<a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/" target="_blank" rel="noopener">WebKit</a>).</p>
+<details class="small"><summary>Words used here</summary><ul><li><b>Cold</b>: told with no planning.</li><li><b>Take</b>: one recording.</li><li><b>The change</b> (or the turn): the moment something becomes different.</li><li><b>First line, last line</b>: the only two sentences you learn by heart.</li><li><b>The squeeze</b>: retelling in less time each round.</li><li><b>The Loop</b>: tell, check, fix one thing, retell.</li><li><b>Story bank</b>: your list of stories, in You.</li><li><b>Real listener</b>: a person, not a recording.</li><li><b>+30% time / No clock</b>: clock options in Step 2. +30% for a second language or a slower pace; no clock if the clock makes you rush, block or stutter.</li></ul></details>
 <div id="s1wrap">
 <h2 id="s1">Session 1 · 25 min</h2>
-<p class="mute">One story of yours, told four times. Quiet spot, phone in hand.</p>
+<p class="mute">One story of yours, told four times. Quiet spot, phone in hand. Short on time? Do Steps 1–3 now and the rest later; your place is kept.</p>
 <div class="prog"><i id="s1bar" style="width:0"></i></div>
 
 <div class="card" id="st1">
 <div class="step-k">1 · Pick a moment · 2 min</div>
 <p>A moment, not a period of your life. You should remember where you were standing.</p>
 <div class="chips" id="prompts"></div>
+<div class="small" id="promptNudge"></div>
 <label for="storyName">Name it in a few words</label>
 <input type="text" id="storyName" placeholder="e.g. Dad at the airport">
 <p class="small mute">Pick something you're ready to tell. If a memory still pulls you under, choose another.</p>
@@ -92,35 +97,43 @@ a{color:var(--acc)}
 <div class="card" id="st2">
 <div class="step-k">2 · Tell it cold · 3 min</div>
 <p>No planning. Tell it the way you would to a friend at dinner. Let it run, up to 3 minutes. This is your baseline; keep it.</p>
+<div class="small">Clock: <span class="chips optsc"></span></div>
 <div class="rec" data-target="180" data-kind="cold" data-label="Telling 1 (cold)"></div>
 </div>
 
 <div class="card" id="st3">
 <div class="step-k">3 · Listen once · 3 min</div>
-<p>Play it back. Type exactly what you said:</p>
+<p>Play it back. Answer three questions.</p>
+<div class="q" data-q="s1p">Does your first sentence put us in a place, with someone doing something?</div>
+<div class="q" data-q="s1e">Does it stop at the end, with nothing after ("so yeah…", "anyway…")?</div>
+<div class="q" data-q="s1b">Was there one moment where something changed: for you, for someone else, or in the situation?</div>
+<div class="small" id="s1bFb"></div>
+<details><summary>Not sure? Type your first and last sentence (optional)</summary>
 <label for="s1first">Your first sentence</label>
 <input type="text" id="s1first" placeholder="So this is about my dad, he was…">
 <div class="small" id="s1firstFb"></div>
 <label for="s1last">Your last sentence</label>
 <input type="text" id="s1last" placeholder="…so yeah, that was a big moment I guess.">
 <div class="small" id="s1lastFb"></div>
-<div class="q" data-q="s1b">Was there one moment where something changed for you?</div>
+<p class="small mute">These flags only know English phrases. In other languages, listen for the same two things.</p></details>
 </div>
 
 <div class="card" id="st4">
 <div class="step-k">4 · Find the change · 4 min</div>
-<label for="cBefore">Before: at the start I thought / felt / was…</label>
+<label for="cBefore">Before: at the start, I / they / it…</label>
 <input type="text" id="cBefore" placeholder="sure my dad didn't care">
 <label for="cThen">Then this happened…</label>
 <input type="text" id="cThen" placeholder="he drove 6 hours to watch a 3-minute race">
-<label for="cAfter">After: now I…</label>
+<label for="cAfter">After: now I / they / it…</label>
 <input type="text" id="cAfter" placeholder="know he was always there, just quiet">
 <p class="small">Two different "afters"? That's two stories. Keep one.</p>
 <label for="firstLine">First line: where are you, and what are you doing? Start moving.</label>
 <input type="text" id="firstLine" placeholder="I'm 16, walking to the start line, scanning the stands for nobody.">
 <label for="lastLine">Last line: your "after", short. Then stop.</label>
 <input type="text" id="lastLine" placeholder="He was always there. I just never looked.">
+<label class="small" style="font-weight:400"><input type="checkbox" id="said4"> Typing is optional: I said these aloud instead</label>
 <p class="small"><b>Learn these two lines word for word. Don't script the middle.</b> A memorised middle sounds stiff and is where people go blank.</p>
+<details><summary>Not a "how I changed" story?</summary><ul class="small"><li><b>Someone else's</b> (a customer, colleague or pupil): their before and after. Your first line puts you there, watching.</li><li><b>Inherited</b> (a family or history story): one line on where you heard it, then go into the scene in present tense.</li><li><b>Funny</b>: the punchline is the "after". Make it your last line, then stop.</li><li><b>Folk tale or fable</b>: the hero's before and after. Only the first and last line are fixed; tell the rest, don't recite it.</li><li><b>For children</b>: same steps. Add one line they can say with you, and let them ask questions.</li><li><b>A eulogy</b>: one scene of them alive, with something they actually said. Two tellings are enough; don't squeeze it below 2:00.</li></ul></details>
 <details><summary>See an example (invented, for illustration)</summary>
 <p class="small"><b>Cold, opening:</b></p>
 <div class="ex">"So this is a story about my dad, and, um, basically he was never really that involved, like he worked a lot, and I did athletics in high school, and there was this one race…"</div>
@@ -134,13 +147,14 @@ a{color:var(--acc)}
 <div class="card" id="st5">
 <div class="step-k">5 · Tell it three more times · 8 min</div>
 <p>Same story, less time each round. Stick to the clock; the squeeze does the editing. Say your first and last line every time.</p>
-<h3>Telling 2 · 2:30</h3>
+<p class="small" id="untimedNote" style="display:none"><b>No clock is on.</b> Before each telling, cut one thing instead: backstory, an extra person, a date.</p>
+<h3>Telling 2 · <span class="tt" data-b="150">2:30</span></h3>
 <p class="small">Just this: open with your first line, end on your last line.</p>
 <div class="rec" data-target="150" data-kind="retell" data-label="Telling 2 (2:30)"></div>
-<h3>Telling 3 · 2:00</h3>
+<h3>Telling 3 · <span class="tt" data-b="120">2:00</span></h3>
 <p class="small">Before you start: drop one thing that isn't about the change. A person, a date, the backstory.</p>
 <div class="rec" data-target="120" data-kind="retell" data-label="Telling 3 (2:00)"></div>
-<h3>Telling 4 · 1:30</h3>
+<h3>Telling 4 · <span class="tt" data-b="90">1:30</span></h3>
 <p class="small">Before you start: when you reach the moment of change, slow down. Say what you saw. Pause two seconds. Last line. Stop.</p>
 <div class="rec" data-target="90" data-kind="retell" data-label="Telling 4 (1:30)"></div>
 </div>
@@ -155,8 +169,10 @@ a{color:var(--acc)}
 </div>
 
 <div class="card" id="st7">
-<div class="step-k">7 · Tell a real person · within 48 h</div>
-<p>Don't announce it ("let me tell you a story"). When it fits a conversation, tell your Telling 3 version. Afterwards notice one thing: did they ask a question, laugh, or tell one back?</p>
+<div class="step-k">7 · Tell someone · this week</div>
+<p>Tell your Telling 3 version. Take the first rung you can:</p>
+<ol class="small"><li>A voice note to one friend.</li><li>One person, live, when it fits the conversation.</li><li>A group.</li></ol>
+<p class="small">Don't announce it ("let me tell you a story"); a short "Something happened to me…" is fine. Afterwards, notice one thing: did they ask a question, laugh, or tell one back?</p>
 <button class="btn big" id="s1done">Done. Save Session 1</button>
 <p class="small mute">Log the real telling in <a href="#you">You</a> when it happens.</p>
 </div>
@@ -168,6 +184,7 @@ a{color:var(--acc)}
 <section class="page" id="practise">
 <h1>Practise</h1>
 <p>Three habits. Everything else in the course feeds them.</p>
+<p class="small mute"><b>Busy week?</b> Do the 10-minute version: three daily 60-second tellings, and your current story told once at 1:00 to anyone.</p>
 
 <div class="card">
 <h2 style="margin-top:0">Daily · 5 min</h2>
@@ -179,6 +196,7 @@ a{color:var(--acc)}
 <input type="text" id="hflLine" placeholder="The barista wrote my ex's name on my cup">
 <div class="rec" data-target="60" data-kind="daily" data-label="Daily 60s" data-storyfrom="hflLine"></div>
 <button class="btn sm sec" id="hflSave">Save today's line</button>
+<p class="small mute">Today's moment is painful? Skip it and pick a lighter one. This is practice, not a diary.</p>
 <p class="small mute">These are your cold reps and your story supply. Each Sunday, promote the one with the clearest change to your bank (in <a href="#you">You</a>) and Loop it.</p>
 </div>
 
@@ -186,15 +204,16 @@ a{color:var(--acc)}
 <h2 style="margin-top:0">The Loop · 20 min · twice a week</h2>
 <p>Take one story from your bank.</p>
 <div class="row"><div style="flex:2;min-width:150px"><label for="loopStory">Story</label><select id="loopStory"></select></div>
-<div style="flex:1;min-width:100px"><label for="loopLen">Length</label><select id="loopLen"><option value="30">0:30</option><option value="60">1:00</option><option value="120" selected>2:00</option><option value="300">5:00</option></select></div></div>
+<div style="flex:1;min-width:100px"><label for="loopLen">Length</label><select id="loopLen"><option value="30">0:30</option><option value="60">1:00</option><option value="90">1:30</option><option value="120" selected>2:00</option><option value="300">5:00</option><option value="600">10:00</option></select></div></div>
 <ol>
-<li><b>Tell it cold</b> at its target length.
+<li><b>Tell it cold</b> at its target length. <span class="chips optsc"></span>
 <div class="rec" data-target="120" data-tfrom="loopLen" data-kind="cold" data-label="Loop: cold" data-storyfrom="loopStory"></div></li>
 <li><b>Check it.</b> Listen once and tap through. The first "no" is today's fix. Fix nothing else today.</li>
 </ol>
 <div id="check"></div>
 <details><summary>Not sure? Check the transcript</summary>
-<p class="small mute">iPhone 12 or later on iOS 18+: Voice Memos transcribes (… → Copy Transcript). Paste it here, or into any AI chat after the coach prompt.</p>
+<p class="small mute"><b>Get a transcript.</b> iPhone 12 or later on iOS 18+: Voice Memos (… → Copy Transcript). Pixel: the Recorder app. Other Android phones: play the take while Live Transcribe or keyboard voice typing listens. Laptop: play it while dictation listens (Windows: Win+H; Mac: Edit → Start Dictation). Paste it here, or into any AI chat after the coach prompt.</p>
+<label for="txLang">Language</label><select id="txLang"></select>
 <textarea id="tx" placeholder="Paste a transcript"></textarea>
 <div class="row"><label for="txSec" style="margin:0">Length (sec)</label><input type="text" id="txSec" inputmode="numeric" style="width:90px" placeholder="120"><button class="btn sm" id="txGo">Check</button></div>
 <div id="txOut"></div>
@@ -210,14 +229,25 @@ a{color:var(--acc)}
 </ol>
 </div>
 
-<div class="card">
-<h2 style="margin-top:0">Real listeners · 2 a week</h2>
-<p>Tell a story you've looped to a real person, in normal conversation. Their reactions are the test that counts.</p>
+<div class="card" id="work">
+<h2 style="margin-top:0">Same Loop, for work and occasions</h2>
 <ul>
-<li><b>Watch, don't ask.</b> Good signs: a follow-up question, a laugh where you meant it, they tell one back. Bad signs: eyes to the phone, "anyway…".</li>
+<li><b>Meeting opener · 0:30–1:00.</b> A moment from this week that shows why the meeting matters. Last line: the question the meeting has to answer.</li>
+<li><b>Client story or pitch · 1:00–2:00.</b> The customer's before and after, with you there to see it (Step 4, "Someone else's"). Last line: the result, in their words if you have them.</li>
+<li><b>"Tell me about a time…" · 1:30–2:00.</b> Run Session 1 on the moment, then end with the result.</li>
+</ul>
+<p><b>When "then stop" doesn't fit.</b> Interviews want the result; pitches the outcome; sermons the meaning; fundraisers the ask; weddings the toast. Last line, pause, that one sentence, stop.</p>
+<div class="ex">"…She called back the next morning. [pause] She renewed, and she's been our reference customer since."</div>
+</div>
+
+<div class="card" id="listeners">
+<h2 style="margin-top:0">Real listeners · 2 a week</h2>
+<p>Tell a story you've looped to a real person. Their reactions are the test that counts. Climb when you're ready: a voice note to one friend, then one person live, then a group.</p>
+<ul>
+<li><b>Watch, don't ask.</b> Good signs: a follow-up question, a laugh where you meant it, they tell one back. Bad signs: eyes to the phone, "anyway…". After a sad story, silence is normal.</li>
 <li><b>When a friend will help,</b> ask only: "Where did you drift?" and "What picture stuck?" Trust <i>where</i> they felt something was off. Ignore their fix. (Neil Gaiman's rule for readers, applied to listeners.)</li>
-<li><b>The point test:</b> later, ask "What did you take from that?" If their answer matches your "after", it landed.</li>
 <li><b>In conversation, keep it short and hand the floor back.</b> End, then ask them something.</li>
+<li><b>No one to tell?</b> Swap one voice note a week with a practice partner (a friend abroad, a language-exchange partner, a speaking-club member). Each answers only "What picture stuck?"</li>
 </ul>
 <button class="btn sm" data-go="you" onclick="location.hash='#you'">Log a real telling</button>
 </div>
@@ -233,11 +263,19 @@ a{color:var(--acc)}
 <!-- ================= PLAN ================= -->
 <section class="page" id="plan">
 <h1>The 90-day plan</h1>
-<p class="mute">About 90 minutes a week: daily 5 min, two Loops, two real tellings.</p>
+<p class="mute">About 90 minutes a week: daily 5 min, two Loops, two real tellings. Busy weeks: 10 minutes (Practise).</p>
+
+<div class="card hero" id="ev">
+<h3 style="margin-top:0">Your next real telling</h3>
+<p class="small">A toast, a meeting, a pitch, an interview, a class. Set a date and the plan counts down to it.</p>
+<label for="evWhat">What and where</label><input type="text" id="evWhat" placeholder="Toast at Ana's wedding">
+<label for="evDate">Date</label><input type="date" id="evDate">
+<div id="evPlan"></div>
+</div>
 
 <div class="card">
 <h3 style="margin-top:0">Week 1 · one good story</h3>
-<ul><li>Session 1.</li><li>Daily 5 from day 2.</li><li>One Loop on Story 1.</li><li>Tell Story 1 to 2 real people.</li></ul>
+<ul><li>Session 1.</li><li>Daily 5 from day 2.</li><li>One Loop on Story 1.</li><li>Tell Story 1 twice, on any rung of the ladder.</li></ul>
 <p class="small"><b>You'll know it worked</b> when someone asks a follow-up question about it.</p>
 </div>
 
@@ -275,7 +313,7 @@ a{color:var(--acc)}
 <li>Tell it from that list until you don't need the list. Then to at least three live listeners.<div class="rec" data-target="300" data-kind="retell" data-label="Stage run (5:00)" data-storyfrom="loopStory"></div></li>
 <li>If you go blank on stage, ask yourself "What happened next?" Forgot a setup? Say "What you need to know is…" (Moth directors' advice.)</li>
 <li>Nerves peak before you start and ease once you're talking (Matthew Dicks). Plan your first line, walk out, say it.</li>
-<li>Tell it live: a <a href="https://www.themoth.org/events" target="_blank" rel="noopener">Moth StorySLAM</a> (5 minutes, true, on theme, no notes), an open mic, or a night you host for friends.</li>
+<li>Tell it live: a <a href="https://www.themoth.org/events" target="_blank" rel="noopener">Moth StorySLAM</a> (5 minutes, true, on theme, no notes; mostly US cities), an open mic, a storytelling night near you, or a night you host for friends.</li>
 </ol>
 </div>
 
@@ -293,6 +331,27 @@ a{color:var(--acc)}
 </ol>
 <p class="small"><b>Moves to listen for:</b> an early laugh, then heart later. A detail planted early that pays off at the end. A prediction that turns out wrong ("I'm sure he won't come"). Present tense at the key scene. Silence before the last line.</p>
 <p class="small">Start with: <a href="https://www.themoth.org/stories/the-best-of-times-the-worst-of-times" target="_blank" rel="noopener">Anthony Griffith, "The Best of Times, The Worst of Times"</a> (The Moth). Then any story on <a href="https://www.themoth.org/stories" target="_blank" rel="noopener">The Moth's story library</a>.</p>
+<p class="small">Can't open The Moth where you are? Any true story told live works: a told-story podcast in your language, a wedding or award speech, a stand-up set with a story in it, a grandparent at dinner.</p>
+
+<h2 id="group">Running it with a group · 4–30 people</h2>
+<p class="small">Use it with any group you run. One timer at the front; phones optional.</p>
+<div class="card">
+<h3 style="margin-top:0">Session 1 in pairs · about 40 min</h3>
+<ol class="small">
+<li>Alone, 2 min: pick a moment. Read the Step 1 prompts aloud.</li>
+<li>In pairs: A tells it cold to B, up to 3 min. B only listens. Swap.</li>
+<li>B repeats A's first and last sentence as heard. Swap.</li>
+<li>Alone, 4 min: before, then, after; first line; last line.</li>
+<li>With a new partner: tell it at 2:00, swap, then again at 1:30, slowing at the change.</li>
+<li>Back with the first partner: tell the 1:30 version. They answer only "What's different?"</li>
+<li>Homework: the first rung of the ladder (Step 7).</li>
+</ol>
+</div>
+<div class="card">
+<h3 style="margin-top:0">The Loop in threes · 20 min each</h3>
+<p class="small">Three roles: teller, timekeeper and checker. The checker reads the nine checks in order (Fixes) and names only the first "no". The teller does that fix and retells once. Then rotate.</p>
+<p class="small"><b>Room rules:</b> listeners say where they drifted and what picture stuck, never how to fix it. The facilitator asks only the coaching questions below. With children: same steps, on paper, at 1:00 and 0:30.</p>
+</div>
 
 <h2 id="coach">Coaching someone</h2>
 <p>Moth directors shape stories by asking specific questions, not giving rules. Use these, one at a time:</p>
@@ -360,11 +419,12 @@ a{color:var(--acc)}
 var KEY="tib8";
 var S=load();
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){s={};}
- s.stories=s.stories||[];s.takes=s.takes||[];s.live=s.live||[];s.s1=s.s1||{};s.ans=s.ans||{};s.hfl=s.hfl||[];return s;}
+ s.opt=s.opt||"std";s.ev=s.ev||{};s.stories=s.stories||[];s.takes=s.takes||[];s.live=s.live||[];s.s1=s.s1||{};s.ans=s.ans||{};s.hfl=s.hfl||[];return s;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function $(id){return document.getElementById(id);}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function effT(b){return S.opt==="none"?0:(S.opt==="more"?Math.round(b*1.3):b);}
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 function addStory(n){n=(n||"").trim();if(!n)return;if(S.stories.indexOf(n)<0){S.stories.push(n);save();}refreshSelects();}
 
@@ -382,30 +442,31 @@ function storyFor(el){var f=el.getAttribute("data-storyfrom");if(f&&$(f)&&$(f).v
 function mkRec(el){
  var tf=el.getAttribute("data-tfrom");
  var target=+el.getAttribute("data-target")||120,label=el.getAttribute("data-label")||"Take",kind=el.getAttribute("data-kind")||"retell";
- el.innerHTML='<div class="row"><span class="clock">0:00</span><span class="mute small">/ '+fmt(target)+'</span></div>'+
+ el.innerHTML='<div class="row"><span class="clock">0:00</span><span class="mute small tl"></span></div>'+
  '<div class="row"><button class="btn rb">● Record</button><span class="small mute st"></span></div><div class="pl"></div>';
  var clock=el.querySelector(".clock"),btn=el.querySelector(".rb"),st=el.querySelector(".st"),pl=el.querySelector(".pl");
  var mr=null,chunks=[],t0=0,iv=null,stream=null;
- if(tf){$(tf).addEventListener("change",function(){target=+$(tf).value;el.querySelector(".mute.small").textContent="/ "+fmt(target);});}
- function tick(){var s=(Date.now()-t0)/1000;clock.textContent=fmt(s);clock.classList.toggle("over",s>target);}
+ function lab(){var e=effT(target);el.querySelector(".tl").textContent=e?"/ "+fmt(e):"no clock";}el._lab=lab;lab();
+ if(tf){$(tf).addEventListener("change",function(){target=+$(tf).value;lab();});}
+ function tick(){var s=(Date.now()-t0)/1000;clock.textContent=fmt(s);var e=effT(target);clock.classList.toggle("over",e>0&&s>e);}
  btn.addEventListener("click",function(){
   if(mr&&mr.state==="recording"){mr.stop();return;}
-  if(!navigator.mediaDevices||!window.MediaRecorder){st.textContent="Recording isn't available here. Use Voice Memos and the timer.";startTimerOnly();return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){st.textContent="Recording isn't available here. Use your phone's voice recorder with this timer.";startTimerOnly();return;}
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
    stream=s;chunks=[];mr=new MediaRecorder(s);
    mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
    mr.onstop=function(){clearInterval(iv);var dur=(Date.now()-t0)/1000;stream.getTracks().forEach(function(t){t.stop();});
     var blob=new Blob(chunks,{type:mr.mimeType||"audio/mp4"});var id="t"+Date.now();
-    var take={id:id,story:storyFor(el),label:label,kind:kind,date:today(),ts:Date.now(),sec:Math.round(dur),target:target};
+    var take={id:id,story:storyFor(el),label:label,kind:kind,date:today(),ts:Date.now(),sec:Math.round(dur),target:effT(target)};
     putAudio(id,blob).then(function(){S.takes.push(take);if(kind!=="daily")addStory(take.story);save();renderAll();},function(){S.takes.push(take);save();renderAll();});
     btn.textContent="● Record again";st.textContent="Saved · "+fmt(dur);
     pl.innerHTML="";var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(blob);pl.appendChild(a);};
    mr.start();t0=Date.now();iv=setInterval(tick,250);btn.textContent="■ Stop";st.textContent="Recording…";
-  },function(){st.textContent="Microphone blocked. Allow it in Settings, or use Voice Memos with this timer.";startTimerOnly();});
+  },function(){st.textContent="Microphone blocked. iPhone: Settings → Safari → Microphone → Allow. Android Chrome: tap the icon left of the address → Permissions. Or use your phone's voice recorder with this timer.";startTimerOnly();});
  });
  function startTimerOnly(){t0=Date.now();clearInterval(iv);iv=setInterval(tick,250);btn.textContent="Timer running";btn.disabled=true;
   var stop=document.createElement("button");stop.className="btn sm sec";stop.textContent="Stop timer";stop.onclick=function(){clearInterval(iv);btn.disabled=false;btn.textContent="● Record";stop.remove();
-   S.takes.push({id:"m"+Date.now(),story:storyFor(el),label:label+" (Voice Memos)",kind:kind,date:today(),ts:Date.now(),sec:Math.round((Date.now()-t0)/1000),target:target,noaudio:1});save();renderAll();};
+   S.takes.push({id:"m"+Date.now(),story:storyFor(el),label:label+" (own recorder)",kind:kind,date:today(),ts:Date.now(),sec:Math.round((Date.now()-t0)/1000),target:effT(target),noaudio:1});save();renderAll();};
   btn.parentNode.appendChild(stop);}
 }
 
@@ -417,8 +478,8 @@ function mkQ(el){var k=el.getAttribute("data-q");var txt=el.innerHTML;
 
 /* ---------- Fixes + checks ---------- */
 var FIX=[
-{c:"Say the change in one sentence: \"I was ___, now I ___.\" Is that moment actually in the recording?",t:"Find the change",b:
-'<p>Fill in, out loud, three times, a different way each time:</p><div class="ex">"At the start I ___. Then ___. Now I ___."</div><p>Keep the version that makes your throat tighten or makes you smile. That "now" is your last line. Its opposite is your first scene.</p><p class="small">No change at all? It\'s an anecdote, not a story yet. Ask: what did I see differently afterwards, even slightly? If nothing, park it and pick another moment.</p>'},
+{c:"Say the change in one sentence: \"At the start ___, by the end ___.\" Is that moment actually in the recording?",t:"Find the change",b:
+'<p>Fill in, out loud, three times, a different way each time:</p><div class="ex">"At the start I / they / it ___. Then ___. Now ___."</div><p>Keep the version that makes your throat tighten or makes you smile. That "now" is your last line. Its opposite is your first scene.</p><p class="small">The change can be yours, someone else\'s (a customer, a grandparent, a fable\'s hero) or the situation\'s. In a funny story, the punchline is the change. No change anywhere? It\'s an anecdote, not a story yet: ask what looked different afterwards, even slightly. If nothing, park it and pick another moment.</p>'},
 {c:"Was it on time, and does every part lead to the change?",t:"Cut",b:
 '<p>Run the squeeze: tell it at 3:00, then 2:00, then 1:00. Record each.</p><p>Before each round, delete one of these:</p><ul><li>backstory before the first scene</li><li>people who don\'t affect the change (merge or drop them)</li><li>dates, place names, "or was it Tuesday"</li><li>anything after the last line</li></ul><p>Listen to the 1:00. Whatever survived is the story. Rebuild the 2:00 from it.</p>'},
 {c:"Your first sentence: a place, and you doing something?",t:"Open in a moment",b:
@@ -427,14 +488,14 @@ var FIX=[
 '<p>Write one sentence: <i>"All I wanted was ___"</i> or <i>"My one fear was ___"</i>.</p><p>Tell only the first 45 seconds, three times, placing that sentence earlier each time. Stop when it lands before the 30-second mark.</p>'},
 {c:"At the turn, is there a pause or a concrete detail on the recording, not a rush?",t:"Slow the turn",b:
 '<p>Tell only the last 30 seconds, three ways:</p><ol><li>Normal.</li><li>Twice as slow, adding one thing you saw and one thing you thought right then.</li><li>Like 2, plus a two-second silence before the last line.</li></ol><p>Play back version 3. It will feel slow to say. Judge it by the recording, not by how it felt.</p>'},
-{c:"After your last line: zero more sentences?",t:"Land and stop",b:
-'<p>Look in your transcript for what comes after the last line: "so yeah", "anyway", "and that\'s why…", "I guess the lesson is…".</p><p>Say your last line ten times. After each one: two seconds of silence, eye contact (or look at the camera), small nod. Nothing else.</p><p class="small">If they need the meaning explained, fix the turn (Fix 5), not the ending.</p>'},
+{c:"After your last line: nothing more, or only one planned sentence (a result, an ask, a toast)?",t:"Land and stop",b:
+'<p>Look in your transcript for what comes after the last line: "so yeah", "anyway", "and that\'s why…", "I guess the lesson is…".</p><p>Say your last line ten times. After each one: two seconds of silence, eye contact (or look at the camera), small nod. Nothing else.</p><p class="small">If listeners need the meaning explained, fix the turn (Fix 5), not the ending. If the room needs a result, an ask or a toast, say it once, after the pause, as its own sentence (Practise → work and occasions).</p>'},
 {c:"Fewer than three \"and then\"s?",t:"But and so",b:
 '<p>Say the story as 5–8 one-line beats, joining each to the next only with <b>but</b> or <b>so</b>.</p><div class="ex">"I wanted the job, <b>but</b> I was late, <b>so</b> I ran, <b>but</b> the lift broke…"</div><p>Where only "and then" fits, the beat is filler: cut it, or find what it caused. Then retell normally.</p>'},
 {c:"Does anyone speak in their own words, quoted?",t:"Paint one scene",b:
 '<p>Pick the scene just before the change. Answer aloud, in present tense:</p><ul><li>Where am I standing? What\'s in my hand?</li><li>What exactly did they say? (Their words, not a summary.)</li><li>What am I thinking in that second?</li></ul><p>Put the best two answers into the story. Only in that scene. Retell.</p>'},
-{c:"No stretch that rushes or fills with um and uh?",t:"Clean the voice",b:
-'<p>Run your transcript through the check in <a href="#you">You</a> to count fillers.</p><p>Retell 60 seconds of the story. Each time you feel an "um" coming, close your mouth and pause instead. It sounds calmer than it feels.</p><p>Then mark three places for a deliberate pause: after the first line, before the turn, before the last line. Retell with only those.</p>'}
+{c:"No stretch that rushes or fills with um and uh? (If you stutter, skip this one.)",t:"Clean the voice",b:
+'<p>Run your transcript through the check in the Loop (pick your language) to count fillers.</p><p>Retell 60 seconds of the story. Each time you feel an "um" coming, close your mouth and pause instead. It sounds calmer than it feels.</p><p>Then mark three places for a deliberate pause: after the first line, before the turn, before the last line. Retell with only those.</p>'}
 ];
 function renderFixes(){var h="";FIX.forEach(function(f,i){h+='<div class="card fix" id="fix'+(i+1)+'"><h3 style="margin-top:0">'+(i+1)+' · '+f.t+'</h3>'+f.b+'</div>';});$("fixlist").innerHTML=h;}
 var chk={};
@@ -449,25 +510,27 @@ function renderCheck(){var h='<div class="card" style="background:#fffaf6">';var
  $("chkReset").onclick=function(){chk={};renderCheck();};}
 
 /* ---------- Session 1 ---------- */
-var PROMPTS=["Something someone said that you still remember","A time you were sure you were right, and weren't","A small embarrassment you still think about","The moment you knew a decision was made","A first day: job, city, school","A stranger who surprised you"];
+var PROMPTS=["Something someone said that you still remember","A time you were sure you were right, and weren't","A small embarrassment you still think about","The moment you knew a decision was made","A first day: job, city, school","A stranger who surprised you","Someone else's moment you saw up close","A story your family always tells"];
 function initS1(){var h="";PROMPTS.forEach(function(p){h+='<button class="chip">'+esc(p)+'</button>';});$("prompts").innerHTML=h;
- $("prompts").querySelectorAll(".chip").forEach(function(c){c.onclick=function(){$("storyName").placeholder=c.textContent+"…";$("storyName").focus();};});
+ $("prompts").querySelectorAll(".chip").forEach(function(c){c.onclick=function(){$("prompts").querySelectorAll(".chip").forEach(function(x){x.classList.remove("on");});c.classList.add("on");$("promptNudge").innerHTML="<b>"+esc(c.textContent)+"</b>: picture one. Where were you standing? Name it below in a few words.";$("storyName").placeholder=c.textContent+"…";$("storyName").focus();};});
  ["storyName","s1first","s1last","cBefore","cThen","cAfter","firstLine","lastLine","s1note"].forEach(function(id){var el=$(id);el.value=S.s1[id]||"";el.addEventListener("input",function(){S.s1[id]=el.value;save();updS1();});});
+ $("said4").checked=!!S.s1.said4;$("said4").onchange=function(){S.s1.said4=this.checked;save();updS1();};
  $("s1done").onclick=function(){addStory($("storyName").value||"Story 1");S.s1.done=today();if(!S.day1)S.day1=S.s1.done;save();renderAll();window.scrollTo(0,0);};
- $("s1redo").onclick=function(){S.s1={};S.ans.s1b=null;save();["storyName","s1first","s1last","cBefore","cThen","cAfter","firstLine","lastLine","s1note"].forEach(function(id){$(id).value="";});S.s1redo=1;renderAll();location.hash="#s1";};
+ $("s1redo").onclick=function(){S.s1={};S.ans.s1b=null;S.ans.s1p=null;S.ans.s1e=null;$("said4").checked=false;save();["storyName","s1first","s1last","cBefore","cThen","cAfter","firstLine","lastLine","s1note"].forEach(function(id){$(id).value="";});S.s1redo=1;renderAll();location.hash="#s1";};
  updS1();}
-function fbFirst(v){if(!v)return "";if(/^(so|ok|okay|well|this is|this story|let me|i want to|basically|um|alright)\b/i.test(v.trim()))return '<span class="pill-bad">Preamble.</span> Listeners wait through this. Step 4 replaces it with a place and an action.';
+function fbFirst(v){if(!v)return "";if(/^(so|ok|okay|well|this is|this story|let me|i want to|basically|um|alright)\b/i.test(v.trim()))return '<span class="pill-warn">A run-up.</span> Listeners wait through this. Step 4 replaces it with a place and an action.';
  if(/\b(i'?m|i was|we'?re|we were)\b.*\b(in|on|at|walking|standing|sitting|driving|running|holding)\b/i.test(v))return '<span class="pill-ok">You start somewhere, doing something.</span> Keep it.';
  return 'Does it put us in a place with you doing something? If not, Step 4 fixes it.';}
-function fbLast(v){if(!v)return "";if(/(so yeah|anyway|i guess|that'?s (it|the story|why|how)|lesson|moral|taught me|meaningful|and yeah)/i.test(v))return '<span class="pill-bad">Commentary after the ending.</span> The story ended a sentence or two earlier. Step 4 gives you a real last line.';
+function fbLast(v){if(!v)return "";if(/(so yeah|anyway|i guess|that'?s (it|the story|why|how)|lesson|moral|taught me|meaningful|and yeah)/i.test(v))return '<span class="pill-warn">Talk after the ending.</span> The story ended a sentence or two earlier. Step 4 gives you a real last line.';
  return 'Is this the moment of change, or talk about it? If it\'s talk about it, Step 4 fixes it.';}
 function updS1(){var n=0,tot=7;var t1=takesBy("Telling 1"),t4=takesBy("Telling 4");
  if($("s1firstFb")){$("s1firstFb").innerHTML=fbFirst(S.s1.s1first);$("s1lastFb").innerHTML=fbLast(S.s1.s1last);}
  var done=!!S.s1.done;$("s1wrap").style.display=done?"none":"";$("s1redo").style.display=done?"":"none";$("nextCard").style.display=done?"":"none";
- if(S.s1.storyName)n++; if(t1)n++; if(S.s1.s1first&&S.s1.s1last)n++; if(S.s1.cAfter&&S.s1.firstLine&&S.s1.lastLine)n++; if(t4)n++; if(S.s1.s1note)n++; if(S.s1.done)n++;
+ $("s1bFb").innerHTML=S.ans.s1b==="n"?'No change? In a funny story, the punchline is the change. Otherwise Step 4 may still find one; if not, pick another moment.':"";
+ if(S.s1.storyName)n++; if(t1)n++; if((S.s1.s1first&&S.s1.s1last)||(S.ans.s1p&&S.ans.s1e))n++; if((S.s1.cAfter&&S.s1.firstLine&&S.s1.lastLine)||S.s1.said4)n++; if(t4)n++; if(S.s1.s1note)n++; if(S.s1.done)n++;
  $("s1bar").style.width=Math.round(100*n/tot)+"%";
  var c=$("s1compare");if(!c)return;
- if(t1&&t4&&!t1.noaudio&&!t4.noaudio){c.innerHTML=cmpBlock(t1,t4);wireCmp(c);}else c.innerHTML='<p class="small mute">Record Telling 1 and Telling 4 above, then the players appear here. Using Voice Memos? Play the two recordings there.</p>';}
+ if(t1&&t4&&!t1.noaudio&&!t4.noaudio){c.innerHTML=cmpBlock(t1,t4);wireCmp(c);}else c.innerHTML='<p class="small mute">Record Telling 1 and Telling 4 above, then the players appear here. Using another recorder? Play the two recordings there.</p>';}
 function takesBy(prefix){for(var i=S.takes.length-1;i>=0;i--)if(S.takes[i].label.indexOf(prefix)===0)return S.takes[i];return null;}
 
 /* ---------- compare ---------- */
@@ -491,7 +554,7 @@ function renderCmp(){var aud=S.takes.filter(function(t){return !t.noaudio;});var
  $("cmpA").onchange=upd;$("cmpB").onchange=upd;upd();}
 
 /* ---------- You ---------- */
-var REACT=["Asked a follow-up","Laughed where I meant","Told one back","Got the point","Drifted / phone","Cut me off"];
+var REACT=["Asked a follow-up","Laughed where I meant","Told one back","Got the point","Went quiet (sad story)","Drifted / phone","Cut me off"];
 var lvSel={};
 function renderReact(){var h="";REACT.forEach(function(r,i){h+='<button class="chip" data-i="'+i+'" style="'+(lvSel[i]?'background:#ffe6d5;border-color:#c2410c':'')+'">'+r+'</button>';});$("lvReact").innerHTML=h;
  $("lvReact").querySelectorAll(".chip").forEach(function(c){c.onclick=function(){var i=+c.getAttribute("data-i");lvSel[i]=!lvSel[i];renderReact();};});}
@@ -506,7 +569,7 @@ function renderBank(){var h="";if(!S.stories.length)h='<p class="small mute">Emp
  $("bank").innerHTML=h;$("bank").querySelectorAll("[data-prom]").forEach(function(b){b.onclick=function(){addStory(b.getAttribute("data-prom"));renderAll();};});}
 function renderTakes(){var el=$("takes");if(!S.takes.length){el.innerHTML='<div class="card small mute">No takes yet.</div>';return;}
  var h='<div class="card"><table><tr><th>Date</th><th>Story · take</th><th>Len</th><th></th></tr>';
- S.takes.slice().reverse().forEach(function(t){h+='<tr><td class="small">'+t.date+'</td><td class="small wrap">'+esc(t.story)+'<br><span class="mute">'+esc(t.label)+'</span></td><td class="small '+(t.sec>t.target?'pill-bad':'')+'">'+fmt(t.sec)+'</td><td>'+(t.noaudio?'':'<button class="chip" data-play="'+t.id+'">▶</button><button class="chip" data-dl="'+t.id+'">⤓</button>')+'<button class="chip" data-del="'+t.id+'">✕</button></td></tr>';});
+ S.takes.slice().reverse().forEach(function(t){h+='<tr><td class="small">'+t.date+'</td><td class="small wrap">'+esc(t.story)+'<br><span class="mute">'+esc(t.label)+'</span></td><td class="small '+(t.target&&t.sec>t.target?'pill-bad':'')+'">'+fmt(t.sec)+'</td><td>'+(t.noaudio?'':'<button class="chip" data-play="'+t.id+'">▶</button><button class="chip" data-dl="'+t.id+'">⤓</button>')+'<button class="chip" data-del="'+t.id+'">✕</button></td></tr>';});
  el.innerHTML=h+'</table></div>';
  el.querySelectorAll("[data-play]").forEach(function(b){b.onclick=function(){getAudio(b.getAttribute("data-play")).then(function(bl){if(bl){player.src=URL.createObjectURL(bl);player.play();}});};});
  el.querySelectorAll("[data-dl]").forEach(function(b){b.onclick=function(){var tk=findTake(b.getAttribute("data-dl"));getAudio(tk.id).then(function(bl){if(!bl)return;var ext=/webm/.test(bl.type)?"webm":"m4a";var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=(tk.date+" "+tk.story+" "+tk.label).replace(/[^\w\- ]+/g,"").slice(0,60)+"."+ext;document.body.appendChild(a);a.click();a.remove();});};});
@@ -518,6 +581,7 @@ function renderNext(){var h;
   var lines=[];if(!todayDaily)lines.push('Daily 5: one line + a 60-second telling.');
   if(!S.live.length)lines.push('Tell "'+esc(S.stories[0]||"Story 1")+'" to a real person, then log it.');
   lines.push('Loop: twice a week, 20 min.');
+  var ed=evDays();if(ed!==null&&ed>=0)lines.unshift('<b>'+(ed===0?'Today':ed+(ed===1?' day':' days')+' to')+': '+esc(S.ev.what||'your telling')+'</b> (<a href="#ev">Plan</a>)');else lines.push('Set your next real telling in <a href="#ev">Plan</a>.');
   var d1=S.day1||S.s1.done,days=Math.floor((Date.now()-new Date(d1).getTime())/864e5);
   if(days>=30)lines.unshift('<b>Day '+days+': do the honest test</b> (Plan).');
   h='<div class="step-k">Next</div><ul style="margin:6px 0">'+lines.map(function(l){return '<li>'+l+'</li>';}).join("")+'</ul><a class="btn" href="#practise">Practise</a>';}
@@ -527,28 +591,47 @@ function renderLoopCmp(){var a=takesBy("Loop: cold"),b=takesBy("Loop: retell");v
 function renderAll(){refreshSelects();renderLoopCmp();renderStats();renderBank();renderTakes();renderCmp();renderNext();updS1();}
 
 /* ---------- transcript check ---------- */
-var FILL=["um","uh","er","like","you know","basically","kind of","sort of","i mean","literally","actually"];
-function countPh(t,p){var re=new RegExp("\\b"+p.replace(/ /g,"\\s+")+"\\b","gi");var m=t.match(re);return m?m.length:0;}
+var LANGS={en:["English",["um","uh","er","like","you know","basically","kind of","sort of","i mean","literally","actually"],["and then"]],es:["Español",["eh","este","o sea","pues","bueno","en plan","digamos","¿sabes?"],["y entonces","y luego"]],fr:["Français",["euh","ben","bah","genre","en fait","du coup","tu vois","quoi"],["et puis","et après"]],de:["Deutsch",["äh","ähm","also","halt","quasi","sozusagen","irgendwie"],["und dann"]],pt:["Português",["tipo","né","então","assim","sabe","aí","enfim"],["e aí","e então","e depois"]],it:["Italiano",["ehm","cioè","tipo","allora","praticamente","insomma","diciamo"],["e poi","e allora"]],nl:["Nederlands",["eh","uhm","dus","zeg maar","eigenlijk","gewoon","weet je"],["en toen","en dan"]],pl:["Polski",["yyy","eee","no","jakby","wiesz","w sensie","generalnie"],["i wtedy","a potem"]],ja:["日本語",["えーと","えっと","あの","えー","なんか","まあ"],["それで","そして"]],ko:["한국어",["음","어","그","저기","뭐","약간","그러니까"],["그리고 나서","그래서"]],ar:["العربية",["يعني","طيب","خلاص","اه"],["وبعدين","وبعد ذلك"]],tr:["Türkçe",["şey","yani","işte","hani"],["sonra"]],hi:["हिन्दी",["मतलब","यानी","अच्छा","वो"],["फिर"]],sw:["Kiswahili",["yaani","basi","sasa","eh"],["halafu","kisha"]],zh:["中文",["那个","就是","嗯","这个"],["然后"]]};
+var CJK={ja:1,zh:1};
+function countPh(t,p,cjk){if(cjk)return t.split(p).length-1;var re=new RegExp("(^|[^\\p{L}])"+p.replace(/[?]/g,"\\?").replace(/ /g,"\\s+")+"(?=$|[^\\p{L}])","giu");var m=t.match(re);return m?m.length:0;}
 function txCheck(){var raw=$("tx").value.trim();if(!raw){$("txOut").innerHTML="";return;}
  var t=raw.replace(/\s+/g," ");var words=t.split(" ").filter(Boolean).length;var sec=+$("txSec").value||0;
- var sents=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(s){return s.trim();}).filter(function(s){return s.length>1;});
- var andthen=countPh(t,"and then"),fill=0,fl=[];FILL.forEach(function(f){var c=countPh(t,f);if(c){fill+=c;fl.push(f+" ×"+c);}});
+ var sents=(t.match(/[^.!?。！？।]+[.!?。！？।]*/g)||[]).map(function(s){return s.trim();}).filter(function(s){return s.length>1;});
+ var lg=$("txLang").value||"en",L=LANGS[lg],cj=!!CJK[lg];var andthen=0;L[2].forEach(function(a){andthen+=countPh(t,a,cj);});var fill=0,fl=[];L[1].forEach(function(f){var c=countPh(t,f,cj);if(c){fill+=c;fl.push(f+" ×"+c);}});
  var opener=/^(so )?(this is a story|let me tell you|so basically|i want to tell you|this story)/i.test(t);
  var tail=sents.slice(-2).join(" ");var tailBad=/(so yeah|anyway|and that'?s (why|how)|the (lesson|moral)|i guess|that'?s (it|my story))/i.test(tail);
- var h='<div class="ex"><b>'+words+' words</b>'+(sec?' · about '+Math.round(words/sec*60)+' words per minute':'')+'</div>';
+ var lg0=$("txLang").value||"en";if(CJK[lg0]){words=t.replace(/[\s\p{P}]/gu,"").length;}var h='<div class="ex"><b>'+words+(CJK[lg0]?' characters':' words')+'</b>'+(sec?' · about '+Math.round(words/sec*60)+(CJK[lg0]?' characters':' words')+' per minute':'')+'</div>';
  h+='<p class="small"><b>First line:</b> '+esc(sents[0]||"")+'</p>';
- h+='<p class="small">'+(opener?'<span class="pill-bad">Opens with a preamble.</span> Start in the moment (Fix 3).':'<span class="pill-ok">No preamble opener.</span> Is it a place and an action?')+'</p>';
+ if(lg!=="en")h+='<p class="small mute">Opening and ending checks know English phrases only: listen for a run-up and for talk after your last line yourself.</p>';
+ if(lg==="en")h+='<p class="small">'+(opener?'<span class="pill-bad">Opens with a preamble.</span> Start in the moment (Fix 3).':'<span class="pill-ok">No preamble opener.</span> Is it a place and an action?')+'</p>';
  h+='<p class="small"><b>Last two sentences:</b> '+esc(tail)+'</p>';
- h+='<p class="small">'+(tailBad?'<span class="pill-bad">Trails off after the ending.</span> Fix 6.':'<span class="pill-ok">No trailing phrase found.</span>')+'</p>';
- h+='<p class="small">"and then": <b>'+andthen+'</b>'+(andthen>=3?' <span class="pill-bad">· try Fix 7</span>':'')+'</p>';
- h+='<p class="small">Fillers: <b>'+fill+'</b> '+(fl.length?'('+esc(fl.join(", "))+')':'')+'<br><span class="mute">Transcripts often drop "um" and "uh", so this undercounts. "Like" can be a real word.</span></p>';
+ if(lg==="en")h+='<p class="small">'+(tailBad?'<span class="pill-bad">Trails off after the ending.</span> Fix 6.':'<span class="pill-ok">No trailing phrase found.</span>')+'</p>';
+ h+='<p class="small">"'+esc(L[2].join('" / "'))+'": <b>'+andthen+'</b>'+(andthen>=3?' <span class="pill-bad">· try Fix 7</span>':'')+'</p>';
+ h+='<p class="small">Fillers: <b>'+fill+'</b> '+(fl.length?'('+esc(fl.join(", "))+')':'')+'<br><span class="mute">Transcripts often drop hesitation sounds, so this undercounts. Some of these words are also real words.</span></p>';
  $("txOut").innerHTML=h;}
 
-var AI="You are a strict storytelling coach in the style of a Moth story director. Below is a transcript of a spoken, true, personal story I told out loud. Target length: [2 minutes].\n\nCheck these in order and stop at the FIRST one that fails:\n1. Can the change be said in one sentence (\"I was ___, now I ___\"), and is that moment actually told?\n2. Is it on time, and does every part lead to the change?\n3. Does the first sentence put me in a place, doing something?\n4. In the first ~30 seconds, do I say what I wanted or feared?\n5. At the turn, is there a concrete detail or a pause, or do I rush past?\n6. Are there any sentences after the last line (explaining, \"so yeah\")?\n7. Three or more \"and then\"s?\n8. Does anyone speak in their own quoted words?\n9. Fillers and rushing.\n\nReply in under 120 words: (a) the number of the first failing check, (b) quote the exact words where it fails, (c) one concrete instruction for my next telling, with a sample line in my voice. No praise, no other issues, no summary.\n\nTranscript:\n";
+var AI="You are a strict storytelling coach in the style of a Moth story director. Below is a transcript of a story I told out loud (my own, someone else's, or a tale I retell). Target length: [2 minutes].\n\nCheck these in order and stop at the FIRST one that fails:\n1. Can the change be said in one sentence (\"At the start ___, by the end ___\"), for me, someone else or the situation (a punchline counts), and is that moment actually told?\n2. Is it on time, and does every part lead to the change?\n3. Does the first sentence put me in a place, doing something?\n4. In the first ~30 seconds, do I say what I wanted or feared?\n5. At the turn, is there a concrete detail or a pause, or do I rush past?\n6. After the last line, is there anything beyond one planned sentence (a result, an ask, a toast)?\n7. Three or more \"and then\"s?\n8. Does anyone speak in their own quoted words?\n9. Fillers and rushing.\n\nReply in under 120 words: (a) the number of the first failing check, (b) quote the exact words where it fails, (c) one concrete instruction for my next telling, with a sample line in my voice. No praise, no other issues, no summary. Reply in the language of the transcript.\n\nTranscript:\n";
+
+/* ---------- options, event ---------- */
+var OPTS=[["std","Standard"],["more","+30% time"],["none","No clock"]];
+function renderOpts(){document.querySelectorAll(".optsc").forEach(function(el){el.innerHTML=OPTS.map(function(o){return '<button class="chip'+(S.opt===o[0]?' on':'')+'" data-o="'+o[0]+'">'+o[1]+'</button>';}).join("");
+ el.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){S.opt=b.getAttribute("data-o");save();renderOpts();refreshClocks();};});});}
+function refreshClocks(){document.querySelectorAll(".rec").forEach(function(el){if(el._lab)el._lab();});
+ document.querySelectorAll(".tt").forEach(function(e){var t=effT(+e.getAttribute("data-b"));e.textContent=t?fmt(t):"no clock";});
+ $("untimedNote").style.display=S.opt==="none"?"":"none";}
+function evDays(){if(!S.ev.date)return null;var p=S.ev.date.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);var n=new Date();n=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((d-n)/864e5);}
+var EVSTEPS=["Now: pick the story for it. New story? Run Session 1 on it. Then Loop it at the length you'll have.","From 7 days before: tell it to one real person, on any rung of the ladder.","3 days before: two full recorded runs, first line to last.","The day before: say only your first and last line, three times. Then stop practising.","After: log how it went in You, then set the next one."];
+function renderEv(){var d=evDays(),el=$("evPlan");if(d===null){el.innerHTML="";return;}
+ var cur=d<0?4:d<=1?3:d<=3?2:d<=7?1:0;
+ el.innerHTML='<p style="margin:10px 0 4px"><b>'+(d<0?'Done '+(-d)+' days ago':d===0?'Today':d+(d===1?' day':' days')+' to go')+'</b></p><ol class="small">'+EVSTEPS.map(function(t,i){return '<li'+(i===cur?' style="font-weight:700;color:var(--acc)"':'')+'>'+t+'</li>';}).join("")+'</ol>';}
+function initEv(){$("evWhat").value=S.ev.what||"";$("evDate").value=S.ev.date||"";
+ $("evWhat").addEventListener("input",function(){S.ev.what=this.value;save();renderNext();});
+ $("evDate").addEventListener("change",function(){S.ev.date=this.value;save();renderEv();renderNext();});renderEv();}
+function initLang(){$("txLang").innerHTML=Object.keys(LANGS).map(function(k){return '<option value="'+k+'">'+LANGS[k][0]+'</option>';}).join("");$("txLang").value=S.lang||"en";$("txLang").onchange=function(){S.lang=this.value;save();};}
 
 /* ---------- routing ---------- */
 function route(){var h=(location.hash||"#start").slice(1);var page=h;
- var map={s1:"start",masters:"plan",coach:"plan",sources:"you"};if(/^fix\d/.test(h))page="fixes";if(map[h])page=map[h];
+ var map={s1:"start",masters:"plan",coach:"plan",group:"plan",ev:"plan",work:"practise",listeners:"practise",sources:"you"};if(/^fix\d/.test(h))page="fixes";if(map[h])page=map[h];
  if(!$(page)||!$(page).classList.contains("page")){page="start";}
  document.querySelectorAll("section.page").forEach(function(s){s.classList.toggle("on",s.id===page);});
  document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===page);});
@@ -558,7 +641,7 @@ window.addEventListener("hashchange",route);
 /* ---------- init ---------- */
 document.querySelectorAll(".rec").forEach(mkRec);
 document.querySelectorAll(".q").forEach(mkQ);
-renderFixes();renderCheck();initS1();renderReact();
+renderOpts();refreshClocks();initEv();initLang();renderFixes();renderCheck();initS1();renderReact();
 $("hflSave").onclick=function(){var v=$("hflLine").value.trim();if(!v)return;S.hfl.push({date:today(),t:v});save();renderAll();this.textContent="Saved ✓";};
 $("addStory").onclick=function(){addStory($("newStory").value);$("newStory").value="";renderAll();};
 $("lvSave").onclick=function(){var r=[];for(var i in lvSel)if(lvSel[i])r.push(REACT[i]);S.live.push({story:$("lvStory").value,who:$("lvWho").value,react:r,note:$("lvNote").value,date:today(),ts:Date.now()});save();lvSel={};renderReact();$("lvWho").value="";$("lvNote").value="";renderAll();this.textContent="Saved ✓";var b=this;setTimeout(function(){b.textContent="Save";},1500);};
