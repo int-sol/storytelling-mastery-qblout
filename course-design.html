@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Course design v8 — why it's built this way</title>
+<style>
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:#fbfaf7;overflow-x:hidden}
+main{max-width:680px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:26px;line-height:1.2;margin:8px 0}h2{font-size:20px;margin:26px 0 6px}
+.card{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:12px 14px;margin:10px 0}
+.k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c2410c}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e4e1da;padding:6px 4px;text-align:left;vertical-align:top}
+a{color:#c2410c;overflow-wrap:anywhere}ul,ol{padding-left:20px}li{margin:3px 0}.m{color:#5f6368;font-size:14px}
+</style></head><body><main>
+<p class="m"><a href="index.html">Home</a> · <a href="course.html">Course</a></p>
+<h1>Course design v8</h1>
+<p class="m">Rebuilt from scratch, 3 Dec 2026 (CET). Course only, no business material.</p>
+
+<div class="card"><div class="k">Coverage</div>
+<ul>
+<li>Master behaviour from primary practitioner sources checked today: The Moth rules page and directors (NPR Life Kit 2022, Moth directing episode, Kate Tellers interview), Matthew Dicks (<i>Storyworthy</i> notes, Lenny's Podcast 2023, Homework for Life TEDx), oral tradition (Lord, <i>The Singer of Tales</i>), Gaiman on feedback. Earlier community research (HN, Reddit incl. r/Standup and r/themoth, YouTube) reused only where it agrees with these.</li>
+<li>Practice evidence: Arevart &amp; Nation 1991 (retelling with shrinking time, read in full text), Bygate 2001 (repetition doesn't transfer to new stories; via summaries), Kluger &amp; DeNisi 1996, Bourhis &amp; Allen 1998.</li>
+<li>Tested at 390 px in Chrome with a fake microphone: 5 pages, no horizontal overflow, no console errors; recording, saving, A/B playback, checks, transcript scan, Session-1 completion all ran.</li>
+</ul></div>
+<div class="card"><div class="k">Blind spots</div>
+<ul>
+<li><b>No real learner has used it.</b> Nothing here proves audible improvement yet. The Day-1 vs Day-30 cold recordings are the first real test.</li>
+<li><b>Not tested on a real iPhone.</b> In-page recording relies on Safari's MediaRecorder; if it fails, the page falls back to a timer + Voice Memos. Home Screen mode storage behaviour is from WebKit's docs, not tested.</li>
+<li><b>No RCTs on adults learning oral storytelling.</b> The retelling evidence is from L2 learners (n=20) and measures fluency, not story quality.</li>
+<li><b>The check order (change → cut → opening → want → turn → ending) is my inference</b> from where Moth and Dicks converge. Untested as a sequence.</li>
+<li>Self-checks can be gamed by a generous ear. Mitigated by making checks countable (first sentence typed, 0:30 timestamp, "and then" count) and by real-listener signals; not solved.</li>
+<li>Transcript filler counts undercount: transcription often drops "um".</li>
+</ul></div>
+
+<h2>First principles</h2>
+<div class="card"><b>1. What masters do that novices don't</b> (observable)
+<ol><li>Can say in one sentence what changed (Dicks' 5-second moment; Moth "conclude as a changed person").</li>
+<li>Leave things out; fit the time the room gives (Moth 5-minute limit; Dicks omission/compression).</li>
+<li>Open inside a moment, moving, no thesis (Dicks; Moth "start in the action").</li>
+<li>Make the want or fear clear early (Moth "must have stakes"; Dicks "elephant" within a minute).</li>
+<li>Slow down at the turn, then stop (Dicks "hourglass"; novices rush the turn, then explain it).</li>
+<li>Put us in one place with real words said (Moth "paint the scene"; Dicks "cinema of the mind").</li>
+<li>Link by but/so, not "and then" (Parker &amp; Stone via Dicks).</li>
+<li>Don't recite: first line, last line, scenes; recover with "What happened next?" (Moth directors; Lord: oral singers compose in performance).</li>
+<li>Carry a stock of stories and pick by moment and length (Homework for Life; Moth "on theme").</li>
+<li>Retell the same story many times, adjusting to reactions (stand-up practice; Moth directing as "a series of conversations").</li></ol></div>
+<div class="card"><b>2. Smallest set, in prerequisite order</b>
+<p>Core four: <b>the change</b> → <b>cut</b> → <b>open in a moment + want</b> → <b>slow the turn and stop</b>. Everything depends on knowing the change. Second ring: one scene with quoted words, but/so, voice, fitting the room. Finding stories runs alongside. The nine checks follow this order, and the Loop always gives only the first one that fails.</p></div>
+<div class="card"><b>3. How the skill gets built</b>
+<p>Whole tellings, recorded, one fix, retell. Retelling the same story three times with less time each round raised speech rate by 21.5% and cut hesitations by 22% within one session (<a href="https://journals.sagepub.com/doi/10.1177/003368829102200106">Arevart &amp; Nation 1991</a>, 20 adult L2 learners). That makes a better fourth telling in Session 1 realistic. But gains on a repeated task barely carry over to new ones (<a href="https://ynu.repo.nii.ac.jp/records/185">Bygate 2001</a>), so the course also has a daily cold telling of a new moment, and the Day-30 test uses a story never told before. Feedback is one observable check plus one fix, never praise or a grade, because over a third of feedback interventions made performance worse (<a href="https://doi.org/10.1037/0033-2909.119.2.254">Kluger &amp; DeNisi 1996</a>).</p></div>
+<div class="card"><b>4. The real constraint</b>
+<p>A busy adult with an iPhone, usually alone. So: a recorder and A/B player in the page; feedback he can get alone (typed first/last sentence flags, countable checks, transcript scan, a one-fix AI prompt); real listeners in ordinary conversation, read by their behaviour (follow-up question, laugh, telling one back) rather than by asking for critiques; progress he can hear (Day-1 cold vs today).</p></div>
+<div class="card"><b>5. Earn its place</b>
+<p>Explanations appear only where a novice reliably does the wrong thing: memorising the middle, explaining the ending, preamble openers. One line each. There is no shared template: Session 1 is a guided stepper, the Daily is two lines, the Loop is a check-then-fix tool, fixes each have their own drill shape, and the plan is a list of checkpoints.</p></div>
+<div class="card"><b>6. What great feels like</b>
+<ul><li><b>Session 1 (about 25 min):</b> pick a moment → tell it cold (up to 3:00, recorded) → type the first and last sentence you actually said and see them flagged → write before/then/after plus a first and last line → retell at 2:30, 2:00 and 1:30, one job per telling → play the openings and endings of tellings 1 and 4 back to back → tell a real person within 48 h.</li>
+<li><b>Week 1:</b> someone asks a follow-up question about the story.</li>
+<li><b>Day 30:</b> a new story told cold beats the Day-1 cold telling, in a blind A/B to a friend. Four stories ready at 2 minutes.</li>
+<li><b>Month 3:</b> one 5-minute story told live.</li></ul></div>
+
+<h2>What was cut, and why</h2>
+<table>
+<tr><th>Cut (v1–v7)</th><th>Why</th></tr>
+<tr><td>60 units with "why it works / how / watch out / done when"</td><td>Reading time and sameness. Nobody improves by reading justifications.</td></tr>
+<tr><td>10-dimension rubric, scores 1–5</td><td>Couldn't be scored reliably alone and didn't say what to do next. Replaced by nine ordered checks that return one fix.</td></tr>
+<tr><td>30-day sprint, 20–30-minute units</td><td>Arbitrary container. Replaced by three repeating habits (Daily 5, Loop, real listeners) and checkpoints.</td></tr>
+<tr><td>Drill gym (30 drills)</td><td>Too many options. Nine fixes, each reached only via the check.</td></tr>
+<tr><td>Weekly teach-back, retrieval quizzes, principle flashcards</td><td>Knowing the principles isn't the bottleneck; telling is. Teaching is kept as one optional item: coach a friend through Session 1 with the Moth-director questions.</td></tr>
+<tr><td>Scored worked example across four tellings</td><td>Invented numbers. Replaced by one short before/after excerpt, labelled invented.</td></tr>
+<tr><td>Learning-science ledger, research sections and myths chapter inside the course</td><td>Moved out to this report and one source list. The only myth left in the course is "22× more memorable".</td></tr>
+</table>
+
+<h2>Loop log</h2>
+<div class="card"><b>Draft 1</b>: 5 tabs (Start, Practise, Fixes, Plan, You). Session 1 with 4 recorded tellings, nine checks, Daily 5, recorder, A/B player, transcript scan, AI prompt, telling log.</div>
+<div class="card"><b>Loop 1 · impatient learner</b>: the duplicate start card is gone, and Session 1 collapses after it's done so a "Next" card shows. Step 3's yes/no self-ratings became "type the first and last sentence you actually said", with instant flags. The squeeze used to start longer than the cold target; now it runs cold up to 3:00, then 2:30, 2:00 and 1:30, with one job per telling. The transcript check and AI prompt moved into the Loop, and the Loop got its own compare. Two justification lines and one unsourced claim were cut. Bridge-in and hand-off were added for conversation. The weekly time is now stated as about 90 minutes, which is what the plan adds up to.</div>
+<div class="card"><b>Loop 2 · coach</b>: all nine checks were rewritten as things you can hear or count on the recording. Daily lines no longer flood the story bank. The plan said 5 stories, but weeks 2–4 only produce 4, so the target is now 4. The Day-30 test got its own recorder, and the stage section got a 5-minute recorder. A list of moves to listen for was added to the master-listening exercise.</div>
+<div class="card"><b>Loop 3 · iPhone reality</b>: Safari can wipe a site's storage after 7 days of Safari use without a visit, which would lose the recordings. Added an Add to Home Screen step and a save-to-Files button for each take. The Loop got length options (0:30, 1:00, 2:00, 5:00), and today's fix now shows inline.</div>
+<div class="card"><b>Loop 4 · claims</b>: cut four overclaims and one unlinked myth line, replaced a link that failed to load, and removed a regex that breaks older Safari.</div>
+
+<h2>Sources</h2>
+<ul class="m">
+<li><a href="https://themoth.org/share-your-story/storytelling-tips-tricks">The Moth, Storytelling tips &amp; tricks</a></li>
+<li><a href="https://www.npr.org/2022/04/26/1094947453/how-to-tell-a-good-story">NPR Life Kit with Moth directors (28 Apr 2022)</a></li>
+<li><a href="https://www.themoth.org/stories/episodes/25-years-of-stories-searching-for-direction">The Moth, how directing works</a> · <a href="https://eatsleepworkrepeat.com/weve-never-needed-stories-more-a-masterclass-by-a-story-coach-from-the-moth/">Kate Tellers interview</a></li>
+<li><a href="https://devonmccornack.com/2024/01/15/notes-from-storyworthy-by-matthew-dicks/">Storyworthy notes (Jan 2024)</a> · <a href="https://www.lennysnewsletter.com/p/how-to-tell-better-stories-matthew">Dicks on Lenny's Podcast (Dec 2023)</a> · <a href="https://www.youtube.com/watch?v=x7p329Z8MD0">Homework for Life, TEDx</a></li>
+<li><a href="https://chs.harvard.edu/chapter/3-the-formula-pp-30-67/">Lord, The Singer of Tales, ch. 3</a></li>
+<li><a href="https://www.theguardian.com/books/2010/feb/20/ten-rules-for-writing-fiction-part-one">Gaiman's feedback rule, The Guardian (2010)</a></li>
+<li><a href="https://journals.sagepub.com/doi/10.1177/003368829102200106">Arevart &amp; Nation 1991</a> · <a href="https://ynu.repo.nii.ac.jp/records/185">Bygate 2001 (summary)</a> · <a href="https://doi.org/10.1037/0033-2909.119.2.254">Kluger &amp; DeNisi 1996</a> · <a href="https://doi.org/10.1080/08824099809362121">Bourhis &amp; Allen 1998</a></li>
+<li><a href="https://support.apple.com/guide/iphone/view-a-transcription-iph00953a982/ios">Apple, Voice Memos transcription</a> · <a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/">WebKit, 7-day storage cap (Mar 2020)</a></li>
+</ul>
+</main></body></html>
